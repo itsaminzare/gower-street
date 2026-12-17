@@ -37,10 +37,12 @@
 .events { display: flex; flex-direction: column; gap: 16px; margin-top: 26px; }
 .ev { background: var(--card-solid); border: 1px solid var(--line); border-radius: 24px; padding: 24px 26px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr 260px; gap: 26px; }
 .ev.bad { border-color: rgba(229, 72, 77, .28); }
-.ev .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-.tag { font: 700 11.5px var(--ui); letter-spacing: -.01em; padding: 4px 10px; border-radius: 999px; background: #eef1ed; color: var(--ink-2); }
-.tag.escalating { background: var(--red-soft); color: #b42318; } .tag.easing { background: var(--green-soft); color: var(--green-ink); } .tag.developing { background: var(--amber-soft); color: var(--amber); }
-.tag.unverified { background: #fff; border: 1px dashed var(--line-2); }
+.ev .tags { display: flex; flex-wrap: wrap; align-items: baseline; margin-bottom: 8px; }
+/* labels: plain words separated by a middle dot, the status in a muted colour, no boxes */
+.tag { font: 600 12.5px var(--ui); color: var(--muted); }
+.tag + .tag::before { content: "·"; margin: 0 8px; color: var(--muted); font-weight: 400; }
+.tag.escalating { color: #b42318; } .tag.easing { color: var(--green-ink); } .tag.developing { color: #a15c07; }
+.tag.unverified { font-weight: 500; font-style: italic; }
 .ev h3 { font: 700 21px/1.25 var(--ui); letter-spacing: -.02em; margin: 0 0 8px; }
 .ev .pe { margin: 0 0 12px; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; }
 .ev .scen { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }

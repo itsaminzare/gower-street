@@ -72,8 +72,10 @@ h1 .soft { color: var(--green-ink); }
   box-shadow: 0 1px 2px rgba(16, 40, 28, .05), 0 6px 20px rgba(16, 40, 28, .06); font-size: 13.5px; color: var(--ink-2); text-decoration: none; backdrop-filter: blur(8px); }
 .chip b { color: var(--ink); font-weight: 600; }
 .chip .n { font-family: var(--mono); font-weight: 500; }
-.lvl { font: 700 11px var(--ui); letter-spacing: -.01em; padding: 3px 9px; border-radius: 999px; }
-.lvl.normal { background: var(--green-soft); color: var(--green-ink); } .lvl.elevated { background: var(--amber-soft); color: var(--amber); } .lvl.high { background: var(--red-soft); color: #b42318; }
+/* status: a plain coloured word with a hairline after it, no box */
+.lvl { font: 600 12px var(--ui); letter-spacing: .01em; padding: 0 10px 0 0; border-right: 1px solid currentColor; line-height: 14px; }
+.lvl.normal { color: var(--green-ink); } .lvl.elevated { color: #a15c07; } .lvl.high { color: #b42318; }
+.dark .lvl.normal { color: rgba(236, 253, 245, .7); } .dark .lvl.elevated { color: #f5c97a; } .dark .lvl.high { color: #ffb3b0; }
 .up { color: var(--green); } .down { color: var(--red); }
 .skeleton { display: inline-block; width: 180px; height: 14px; border-radius: 99px; background: linear-gradient(90deg, #e8ede6, #f6f8f4, #e8ede6); background-size: 200% 100%; animation: sk 1.4s infinite; }
 @keyframes sk { to { background-position: -200% 0; } }
@@ -263,7 +265,7 @@ canvas.liquid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; 
 .dark .btn-primary:hover { background: #ecfdf5; box-shadow: none; }
 .dark .btn-glass { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(255, 255, 255, .28); box-shadow: none; }
 .dark .btn-glass:hover { background: rgba(255, 255, 255, .18); }
-.dark .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .2); color: rgba(236, 253, 245, .85); box-shadow: none; }
+.dark .chip { background: rgba(3, 28, 19, .55); border-color: rgba(255, 255, 255, .16); color: rgba(236, 253, 245, .85); box-shadow: none; }
 .dark .chip b { color: #fff; }
 .dark .chip .down { color: #fca5a5; } .dark .chip .up { color: #86efac; }
 .dark .skeleton { background: linear-gradient(90deg, rgba(255,255,255,.12), rgba(255,255,255,.25), rgba(255,255,255,.12)); background-size: 200% 100%; }
