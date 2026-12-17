@@ -34,7 +34,10 @@ footer.site .wordmark { font-size: 24px; }
 .nav-me { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--line-2); background: rgba(255, 255, 255, .6);
   font: 600 14px var(--ui); color: var(--ink); text-decoration: none; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
 .nav-me:hover { border-color: var(--green-ink); color: var(--green-ink); }
+@media (min-width: 721px) { .nav-links a.m-only { display: none; } }
 @media (max-width: 720px) { .nav-me { display: none; } }
+/* the account page's heading keeps one height whichever view loads, so it doesn't jump */
+#acct-lede { min-height: 3.2em; }
 .nav-burger { display: none; }
 
 /* ---- buttons ---- */

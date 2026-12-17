@@ -37,6 +37,7 @@
     const a = document.createElement("a");
     a.href = "/account"; a.textContent = c.signedIn ? "Account" : "Sign in";
     if (location.pathname === "/account") a.classList.add("on");
+    if (c.signedIn) a.classList.add("m-only"); // on wider screens the "Hi, name" button is the way in
     a.addEventListener("click", () => nav.classList.remove("open"));
     links.append(a);
     // Signed in: say so next to the main button, so the account is always one click away
