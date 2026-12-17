@@ -1,0 +1,567 @@
+{
+ "generated": "2026-12-17T02:48:24.960Z",
+ "method": "Weekly log returns over 5 years, one multiple regression per holding on the five factors; weak fits pulled towards their sector. Source: Yahoo Finance.",
+ "factors": [
+  {
+   "id": "world",
+   "label": "World shares",
+   "proxy": "VWRL.L",
+   "desc": "Global stock markets (Vanguard FTSE All-World, in pounds)"
+  },
+  {
+   "id": "oil",
+   "label": "Oil",
+   "proxy": "BZ=F",
+   "desc": "Brent crude, the world oil benchmark"
+  },
+  {
+   "id": "gold",
+   "label": "Gold",
+   "proxy": "GC=F",
+   "desc": "Gold, the classic safe haven"
+  },
+  {
+   "id": "gbp",
+   "label": "Pound vs dollar",
+   "proxy": "GBPUSD=X",
+   "desc": "Sterling against the US dollar (up = stronger pound)"
+  },
+  {
+   "id": "gilts",
+   "label": "UK gilts",
+   "proxy": "IGLT.L",
+   "desc": "UK government bond prices (they fall when interest rates rise)"
+  }
+ ],
+ "betas": {
+  "VWRL.L": {
+   "world": 0.997,
+   "oil": 0,
+   "gold": 0,
+   "gbp": 0,
+   "gilts": 0,
+   "r2": 1,
+   "weeks": 256,
+   "vol": 0.128
+  },
+  "VUSA.L": {
+   "world": 1.051,
+   "oil": 0.006,
+   "gold": -0.011,
+   "gbp": -0.128,
+   "gilts": 0.046,
+   "r2": 0.93,
+   "weeks": 256,
+   "vol": 0.14
+  },
+  "ISF.L": {
+   "world": 0.679,
+   "oil": -0.004,
+   "gold": -0.009,
+   "gbp": 0.168,
+   "gilts": 0.047,
+   "r2": 0.47,
+   "weeks": 256,
+   "vol": 0.13
+  },
+  "VMID.L": {
+   "world": 0.839,
+   "oil": -0.012,
+   "gold": 0.003,
+   "gbp": 0.551,
+   "gilts": 0.161,
+   "r2": 0.63,
+   "weeks": 256,
+   "vol": 0.154
+  },
+  "VFEM.L": {
+   "world": 0.859,
+   "oil": -0.015,
+   "gold": 0.066,
+   "gbp": 0.051,
+   "gilts": -0.239,
+   "r2": 0.57,
+   "weeks": 256,
+   "vol": 0.149
+  },
+  "EQQQ.L": {
+   "world": 1.336,
+   "oil": 0.004,
+   "gold": -0.031,
+   "gbp": -0.006,
+   "gilts": 0.044,
+   "r2": 0.78,
+   "weeks": 256,
+   "vol": 0.193
+  },
+  "SMT.L": {
+   "world": 1.731,
+   "oil": -0.03,
+   "gold": -0.036,
+   "gbp": 0.321,
+   "gilts": 0.224,
+   "r2": 0.39,
+   "weeks": 256,
+   "vol": 0.368
+  },
+  "FCIT.L": {
+   "world": 1.482,
+   "oil": -0.104,
+   "gold": 0.087,
+   "gbp": -0.183,
+   "gilts": 0.662,
+   "r2": 0.01,
+   "weeks": 256,
+   "vol": 3.433,
+   "shrunk": 0.65
+  },
+  "CTY.L": {
+   "world": 0.613,
+   "oil": -0.01,
+   "gold": 0.004,
+   "gbp": 0.203,
+   "gilts": 0.028,
+   "r2": 0.3,
+   "weeks": 256,
+   "vol": 0.149
+  },
+  "IGLT.L": {
+   "world": 0,
+   "oil": 0,
+   "gold": 0,
+   "gbp": 0.002,
+   "gilts": 0.993,
+   "r2": 1,
+   "weeks": 256,
+   "vol": 0.092
+  },
+  "SGLN.L": {
+   "world": 0.041,
+   "oil": -0.046,
+   "gold": 0.455,
+   "gbp": -0.422,
+   "gilts": 0.089,
+   "r2": 0.27,
+   "weeks": 256,
+   "vol": 0.166
+  },
+  "VGOV.L": {
+   "world": 0.003,
+   "oil": 0.001,
+   "gold": 0.004,
+   "gbp": 0.017,
+   "gilts": 1.118,
+   "r2": 0.98,
+   "weeks": 256,
+   "vol": 0.106
+  },
+  "SHEL.L": {
+   "world": 0.639,
+   "oil": 0.17,
+   "gold": -0.085,
+   "gbp": -0.178,
+   "gilts": -0.392,
+   "r2": 0.15,
+   "weeks": 256,
+   "vol": 0.238,
+   "shrunk": 0.4
+  },
+  "BP.L": {
+   "world": 0.697,
+   "oil": 0.189,
+   "gold": -0.092,
+   "gbp": -0.095,
+   "gilts": -0.576,
+   "r2": 0.16,
+   "weeks": 256,
+   "vol": 0.298,
+   "shrunk": 0.36
+  },
+  "HBR.L": {
+   "world": 0.783,
+   "oil": 0.239,
+   "gold": -0.08,
+   "gbp": -0.16,
+   "gilts": -0.457,
+   "r2": 0.13,
+   "weeks": 256,
+   "vol": 0.446,
+   "shrunk": 0.48
+  },
+  "CNA.L": {
+   "world": 0.228,
+   "oil": 0.026,
+   "gold": 0.04,
+   "gbp": -0.054,
+   "gilts": 0.524,
+   "r2": 0.02,
+   "weeks": 256,
+   "vol": 0.282,
+   "shrunk": 0.65
+  },
+  "IAG.L": {
+   "world": 1.253,
+   "oil": -0.094,
+   "gold": -0.117,
+   "gbp": 0.94,
+   "gilts": -0.339,
+   "r2": 0.24,
+   "weeks": 256,
+   "vol": 0.364,
+   "shrunk": 0.04
+  },
+  "EZJ.L": {
+   "world": 1.002,
+   "oil": -0.131,
+   "gold": -0.065,
+   "gbp": 1.525,
+   "gilts": -0.171,
+   "r2": 0.21,
+   "weeks": 256,
+   "vol": 0.4,
+   "shrunk": 0.16
+  },
+  "WIZZ.L": {
+   "world": 1.362,
+   "oil": -0.171,
+   "gold": 0.087,
+   "gbp": 2.039,
+   "gilts": -0.299,
+   "r2": 0.21,
+   "weeks": 256,
+   "vol": 0.592,
+   "shrunk": 0.16
+  },
+  "JET2.L": {
+   "world": 1.04,
+   "oil": -0.104,
+   "gold": -0.081,
+   "gbp": 1.095,
+   "gilts": -0.123,
+   "r2": 0.15,
+   "weeks": 256,
+   "vol": 0.361,
+   "shrunk": 0.4
+  },
+  "IHG.L": {
+   "world": 0.884,
+   "oil": -0.08,
+   "gold": -0.028,
+   "gbp": 0.379,
+   "gilts": -0.053,
+   "r2": 0.27,
+   "weeks": 256,
+   "vol": 0.238
+  },
+  "BA.L": {
+   "world": 0.431,
+   "oil": 0.076,
+   "gold": -0.04,
+   "gbp": 0.007,
+   "gilts": 0.133,
+   "r2": 0.05,
+   "weeks": 256,
+   "vol": 0.29,
+   "shrunk": 0.65
+  },
+  "RR.L": {
+   "world": 0.918,
+   "oil": -0.029,
+   "gold": -0.074,
+   "gbp": 0.443,
+   "gilts": 0.227,
+   "r2": 0.18,
+   "weeks": 256,
+   "vol": 0.36,
+   "shrunk": 0.28
+  },
+  "QQ.L": {
+   "world": 0.423,
+   "oil": 0.079,
+   "gold": -0.016,
+   "gbp": 0.051,
+   "gilts": 0.203,
+   "r2": 0.02,
+   "weeks": 256,
+   "vol": 0.356,
+   "shrunk": 0.65
+  },
+  "BAB.L": {
+   "world": 0.492,
+   "oil": 0.08,
+   "gold": -0.017,
+   "gbp": 0.073,
+   "gilts": 0.179,
+   "r2": 0.07,
+   "weeks": 256,
+   "vol": 0.324,
+   "shrunk": 0.65
+  },
+  "HSBA.L": {
+   "world": 1.055,
+   "oil": 0.014,
+   "gold": -0.024,
+   "gbp": 0.033,
+   "gilts": -0.357,
+   "r2": 0.27,
+   "weeks": 256,
+   "vol": 0.261
+  },
+  "LLOY.L": {
+   "world": 0.926,
+   "oil": -0.025,
+   "gold": -0.142,
+   "gbp": 0.691,
+   "gilts": -0.071,
+   "r2": 0.24,
+   "weeks": 256,
+   "vol": 0.266,
+   "shrunk": 0.04
+  },
+  "BARC.L": {
+   "world": 1.377,
+   "oil": -0.066,
+   "gold": -0.119,
+   "gbp": 0.804,
+   "gilts": -0.347,
+   "r2": 0.35,
+   "weeks": 256,
+   "vol": 0.319
+  },
+  "NWG.L": {
+   "world": 1.16,
+   "oil": -0.044,
+   "gold": -0.092,
+   "gbp": 0.826,
+   "gilts": -0.182,
+   "r2": 0.27,
+   "weeks": 256,
+   "vol": 0.312
+  },
+  "LGEN.L": {
+   "world": 0.922,
+   "oil": -0.058,
+   "gold": -0.081,
+   "gbp": 0.343,
+   "gilts": 0.061,
+   "r2": 0.27,
+   "weeks": 256,
+   "vol": 0.243
+  },
+  "AV.L": {
+   "world": 0.745,
+   "oil": -0.038,
+   "gold": -0.114,
+   "gbp": 0.301,
+   "gilts": 0.059,
+   "r2": 0.16,
+   "weeks": 256,
+   "vol": 0.22,
+   "shrunk": 0.36
+  },
+  "RIO.L": {
+   "world": 0.98,
+   "oil": 0.044,
+   "gold": 0.207,
+   "gbp": 0.472,
+   "gilts": -0.165,
+   "r2": 0.26,
+   "weeks": 256,
+   "vol": 0.277
+  },
+  "GLEN.L": {
+   "world": 1.155,
+   "oil": 0.064,
+   "gold": 0.13,
+   "gbp": 0.801,
+   "gilts": -0.525,
+   "r2": 0.24,
+   "weeks": 256,
+   "vol": 0.338,
+   "shrunk": 0.04
+  },
+  "AAL.L": {
+   "world": 1.524,
+   "oil": 0.006,
+   "gold": 0.285,
+   "gbp": 1.392,
+   "gilts": -0.463,
+   "r2": 0.33,
+   "weeks": 256,
+   "vol": 0.413
+  },
+  "ANTO.L": {
+   "world": 1.646,
+   "oil": 0.019,
+   "gold": 0.222,
+   "gbp": 1.207,
+   "gilts": -0.108,
+   "r2": 0.35,
+   "weeks": 256,
+   "vol": 0.408
+  },
+  "FRES.L": {
+   "world": 0.611,
+   "oil": -0.167,
+   "gold": 0.514,
+   "gbp": 1.155,
+   "gilts": 0.153,
+   "r2": 0.22,
+   "weeks": 256,
+   "vol": 0.456,
+   "shrunk": 0.12
+  },
+  "ULVR.L": {
+   "world": 0.279,
+   "oil": -0.058,
+   "gold": 0.005,
+   "gbp": -0.122,
+   "gilts": 0.077,
+   "r2": 0.05,
+   "weeks": 256,
+   "vol": 0.181,
+   "shrunk": 0.65
+  },
+  "DGE.L": {
+   "world": 0.416,
+   "oil": -0.057,
+   "gold": -0.002,
+   "gbp": -0.02,
+   "gilts": 0.03,
+   "r2": 0.13,
+   "weeks": 256,
+   "vol": 0.238,
+   "shrunk": 0.48
+  },
+  "BATS.L": {
+   "world": 0.271,
+   "oil": -0.051,
+   "gold": -0.01,
+   "gbp": -0.177,
+   "gilts": 0.06,
+   "r2": 0.03,
+   "weeks": 256,
+   "vol": 0.229,
+   "shrunk": 0.65
+  },
+  "TSCO.L": {
+   "world": 0.424,
+   "oil": -0.001,
+   "gold": -0.024,
+   "gbp": 0.027,
+   "gilts": 0.162,
+   "r2": 0.05,
+   "weeks": 256,
+   "vol": 0.208,
+   "shrunk": 0.65
+  },
+  "AZN.L": {
+   "world": 0.326,
+   "oil": -0.012,
+   "gold": 0.03,
+   "gbp": -0.208,
+   "gilts": 0.348,
+   "r2": 0.07,
+   "weeks": 256,
+   "vol": 0.249,
+   "shrunk": 0.65
+  },
+  "GSK.L": {
+   "world": 0.316,
+   "oil": -0.012,
+   "gold": 0.02,
+   "gbp": -0.211,
+   "gilts": 0.342,
+   "r2": 0.05,
+   "weeks": 256,
+   "vol": 0.235,
+   "shrunk": 0.65
+  },
+  "NG.L": {
+   "world": 0.217,
+   "oil": 0.005,
+   "gold": 0.056,
+   "gbp": -0.22,
+   "gilts": 0.833,
+   "r2": 0.17,
+   "weeks": 256,
+   "vol": 0.223,
+   "shrunk": 0.32
+  },
+  "SSE.L": {
+   "world": 0.254,
+   "oil": 0.008,
+   "gold": 0.051,
+   "gbp": -0.154,
+   "gilts": 0.669,
+   "r2": 0.1,
+   "weeks": 256,
+   "vol": 0.244,
+   "shrunk": 0.6
+  },
+  "BT-A.L": {
+   "world": 0.364,
+   "oil": 0.027,
+   "gold": 0.002,
+   "gbp": 0.448,
+   "gilts": 0.056,
+   "r2": 0.07,
+   "weeks": 256,
+   "vol": 0.294,
+   "shrunk": 0.65
+  },
+  "VOD.L": {
+   "world": 0.378,
+   "oil": 0.03,
+   "gold": 0.006,
+   "gbp": 0.411,
+   "gilts": 0.015,
+   "r2": 0.05,
+   "weeks": 256,
+   "vol": 0.263,
+   "shrunk": 0.65
+  },
+  "PSN.L": {
+   "world": 0.77,
+   "oil": -0.009,
+   "gold": 0.19,
+   "gbp": 0.574,
+   "gilts": 1.044,
+   "r2": 0.3,
+   "weeks": 256,
+   "vol": 0.315
+  },
+  "TW.L": {
+   "world": 0.734,
+   "oil": -0.062,
+   "gold": 0.189,
+   "gbp": 0.56,
+   "gilts": 0.594,
+   "r2": 0.25,
+   "weeks": 256,
+   "vol": 0.294
+  },
+  "OCDO.L": {
+   "world": 1.578,
+   "oil": 0.023,
+   "gold": 0.076,
+   "gbp": 0.695,
+   "gilts": 0.253,
+   "r2": 0.14,
+   "weeks": 256,
+   "vol": 0.657,
+   "shrunk": 0.44
+  },
+  "REL.L": {
+   "world": 0.725,
+   "oil": -0.011,
+   "gold": -0.036,
+   "gbp": 0.143,
+   "gilts": 0.355,
+   "r2": 0.13,
+   "weeks": 256,
+   "vol": 0.234,
+   "shrunk": 0.48
+  }
+ }
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 Mohammadamin Zare, University College London. All rights reserved. See LICENSE. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My ISA · Gower Street</title>
+  <meta name="description" content="Gower Street watches the world's news and tells UK investors, in pounds, what each event could mean for their own Stocks and Shares ISA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Gower Street" />
+  <meta property="og:title" content="My ISA · Gower Street" />
+  <meta property="og:description" content="What today's world news means for your ISA, in pounds." />
+  <meta property="og:url" content="https://gower-street-terminal-sg.onrender.com/isa" />
+  <meta property="og:image" content="https://gower-street-terminal-sg.onrender.com/img/og-gowerstreet.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Mohammadamin Zare, University College London" />
+  <meta name="theme-color" content="#f4f6f1" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=g4" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=g4" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=g4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="/site.css" />
+  <link rel="stylesheet" href="/isa.css" />
+</head>
+<body class="dark-hero">
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Gower Street home"><span class="wordmark" aria-label="Gower Street">gowerstreet</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/isa">My ISA</a>
+        <a href="/#how">How it works</a>
+        <a href="/app">Terminal</a>
+        <a href="/research">Research</a>
+        <a href="/about">About</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="#portfolio">Check my ISA <span class="arr">→</span></a>
+        <button class="nav-burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero dark">
+      <canvas class="liquid" aria-hidden="true" data-seed="7.2"></canvas>
+      <div class="wrap">
+        <span class="eyebrow"><span class="dot" id="isa-dot"></span><span id="isa-eyebrow">Live · watching world events</span></span>
+        <h1>What today's world news means for <span class="soft">your ISA</span>.</h1>
+        <p class="lede">Wars, tariffs, sanctions, elections, the Bank of England. Gower Street watches them all and tells you, in pounds, which of your holdings each one could hit.</p>
+        <div class="hero-ctas" style="justify-content:flex-start">
+          <a class="btn btn-primary" href="#portfolio">Check my ISA <span class="arr">→</span></a>
+          <a class="btn btn-glass" href="#events">See this week's events</a>
+        </div>
+        <p class="hero-note">Free · no sign-up · your holdings never leave your browser</p>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="section-sm" id="portfolio">
+      <div class="wrap">
+        <div class="isa-grid">
+          <div class="pcard">
+            <div class="pcard-head">
+              <div><div class="kicker">Step 1</div><h2 class="h3">Your ISA</h2></div>
+              <div class="total"><span>Total</span><b id="total">£0</b></div>
+            </div>
+            <p class="muted small">Add what you hold and roughly how much it is worth today. It is saved only in this browser: nothing you type here is sent to us.</p>
+            <div id="rows" class="rows" aria-live="polite"></div>
+            <div class="add">
+              <select id="add-sel" aria-label="Choose a holding to add"></select>
+              <div class="money"><span>£</span><input id="add-val" type="number" inputmode="decimal" min="0" step="50" placeholder="Value" aria-label="Value in pounds" /></div>
+              <button class="btn btn-primary btn-sm" id="add-btn">Add</button>
+            </div>
+            <div class="pactions">
+              <button class="link" id="sample-btn">Use an example ISA</button>
+              <button class="link" id="clear-btn">Clear all</button>
+            </div>
+          </div>
+
+          <div class="pcard soft-card">
+            <div class="kicker">At a glance</div>
+            <h2 class="h3">What your ISA is most exposed to</h2>
+            <p class="muted small">If one thing moved on its own, roughly how much your ISA would move with it, based on five years of real prices.</p>
+            <div id="stress" class="stress"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="section-sm" id="events" style="padding-top:20px">
+      <div class="wrap">
+        <div class="kicker">Step 2</div>
+        <h2>This week's world events, priced for you.</h2>
+        <p class="sub">Claude reads hundreds of credited headlines and picks the events that could move UK investors' money. For each one it judges how markets would move if things get worse. Code then works out what that means for each of your holdings.</p>
+        <p class="updated" id="ev-updated"></p>
+        <div id="events-list" class="events"></div>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section class="section-sm">
+      <div class="wrap">
+        <div class="how3">
+          <div><div class="num-s">1</div><h3>AI reads the world</h3><p>Claude reads the news from named outlets, official statements and our live shipping alerts, and picks the events that matter for UK investors. Every claim names its source.</p></div>
+          <div><div class="num-s">2</div><h3>AI judges, code counts</h3><p>The model only judges how far oil, shares, gold, the pound and gilts would move if an event escalates. It never sets your numbers: code does that, from how each holding has really moved over five years.</p></div>
+          <div><div class="num-s">3</div><h3>You stay in charge</h3><p>We show the exposure and the evidence, never a tip. Your holdings stay in your browser. What you do about it is your decision.</p></div>
+        </div>
+        <p class="fine" id="method"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="cols">
+        <div><span class="wordmark" aria-label="Gower Street">gowerstreet</span><p class="tag">World events, priced for your ISA. Built at University College London.</p></div>
+        <div><h4>Product</h4><a href="/isa">My ISA</a><a href="/app">Terminal</a><a href="/app#/desk">AI trade desk</a></div>
+        <div><h4>Company</h4><a href="/research">Research</a><a href="/about">About</a></div>
+        <div><h4>Code</h4><a href="https://github.com/itsaminzare/gower-street-terminal" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+      <div class="legal"><span>© 2026 Mohammadamin Zare · University College London</span><span>Estimates from past prices and AI analysis · information only, not financial advice · the value of investments can go down as well as up</span></div>
+    </div>
+  </footer>
+  <script src="/site.js"></script>
+  <script src="/liquid.js"></script>
+  <script src="/isa.js"></script>
+</body>
+</html>

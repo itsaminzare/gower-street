@@ -4,10 +4,11 @@
 
 <h1 align="center">Gower Street Terminal</h1>
 
-<p align="center"><b>Real-time risk intelligence for the world's oil chokepoints.</b></p>
+<p align="center"><b>What today's world news means for your ISA, in pounds.</b></p>
 
 <p align="center">
   <a href="https://gower-street-terminal-sg.onrender.com"><b>Website</b></a> ·
+  <a href="https://gower-street-terminal-sg.onrender.com/isa"><b>My ISA</b></a> ·
   <a href="https://gower-street-terminal-sg.onrender.com/app"><b>Open the terminal</b></a> ·
   <a href="docs/Gower-Street-Terminal-Manual.pdf"><b>User manual</b></a> ·
   <a href="https://gower-street-terminal-sg.onrender.com/research"><b>Research</b></a><br>
@@ -18,7 +19,9 @@
   <a href="https://gower-street-terminal-sg.onrender.com"><img src="docs/site-hero.jpg" alt="The Gower Street website" width="900"></a>
 </p>
 
-Gower Street tracks every tanker through the **Strait of Hormuz**, **Bab el-Mandeb**, the **Suez Canal** and the **Cape of Good Hope**, flags incidents the moment they happen, and gives traders an AI desk whose every proposal is computed, risk-checked and audited in code, and approved by a human. It brings together live shipping data, verified news and official statements, and energy prices.
+**My ISA** (`/isa`) is for UK investors with a Stocks and Shares ISA. Claude reads credited world news (wars, tariffs, sanctions, central banks, elections, energy) and the terminal's live shipping alerts, picks the events that could move UK portfolios, and judges how far world shares, oil, gold, the pound and gilts would move if each one escalates. Code then turns that into pounds for each of the visitor's holdings, using sensitivities measured from five years of weekly prices (`scripts/isa-betas.mjs` writes `public-data/isa-betas.json`). Holdings are kept only in the visitor's browser. Information only, never a buy or sell tip.
+
+Underneath it runs the terminal: Gower Street tracks every tanker through the **Strait of Hormuz**, **Bab el-Mandeb**, the **Suez Canal** and the **Cape of Good Hope**, flags incidents the moment they happen, and gives traders an AI desk whose every proposal is computed, risk-checked and audited in code, and approved by a human. It brings together live shipping data, verified news and official statements, and energy prices.
 
 Built by **Mohammadamin Zare** at University College London. The idea came from a simple question: when a tanker is hit in the Persian Gulf, what should a trader actually do, and how would they know whether they were right?
 

@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Gower Street · Real-time risk intelligence for the world's oil chokepoints</title>
-  <meta name="description" content="Gower Street tracks every tanker through Hormuz, Bab el-Mandeb, Suez and the Cape, flags incidents as they happen, and gives traders an AI desk that is checked by code and approved by a human." />
+  <title>Gower Street · What world news means for your ISA</title>
+  <meta name="description" content="Gower Street watches wars, tariffs, sanctions, elections and the world's oil chokepoints, and tells UK investors in pounds what each event could mean for their ISA." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Gower Street" />
-  <meta property="og:title" content="Gower Street · Real-time risk intelligence for the world's oil chokepoints" />
-  <meta property="og:description" content="Gower Street tracks every tanker through Hormuz, Bab el-Mandeb, Suez and the Cape, flags incidents as they happen, and gives traders an AI desk that is checked by code and approved by a human." />
+  <meta property="og:title" content="Gower Street · What world news means for your ISA" />
+  <meta property="og:description" content="Gower Street watches wars, tariffs, sanctions, elections and the world's oil chokepoints, and tells UK investors in pounds what each event could mean for their ISA." />
   <meta property="og:url" content="https://gower-street-terminal-sg.onrender.com/" />
   <meta property="og:image" content="https://gower-street-terminal-sg.onrender.com/img/og-gowerstreet.png" />
   <meta property="og:image:width" content="1200" />
@@ -32,13 +32,14 @@
     <div class="wrap">
       <a class="brand" href="/" aria-label="Gower Street home"><span class="wordmark" aria-label="Gower Street">gowerstreet</span></a>
       <nav class="nav-links" aria-label="Main">
-        <a href="#product">Product</a>
+        <a href="/isa">My ISA</a>
+        <a href="#product">Terminal</a>
         <a href="#how">How it works</a>
         <a href="/research">Research</a>
         <a href="/about">About</a>
       </nav>
       <div class="nav-cta">
-        <a class="btn btn-primary btn-sm" href="/app">Open the terminal <span class="arr">→</span></a>
+        <a class="btn btn-primary btn-sm" href="/isa">Check my ISA <span class="arr">→</span></a>
         <button class="nav-burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </div>
@@ -50,13 +51,13 @@
       <canvas class="liquid" aria-hidden="true" data-seed="0"></canvas>
       <div class="wrap">
         <span class="eyebrow"><span class="dot" id="hero-dot"></span><span id="hero-eyebrow">Live · tracking four oil chokepoints</span></span>
-        <h1>Real-time risk intelligence for the world's <span class="soft">oil chokepoints</span>.</h1>
-        <p class="lede">Gower Street tracks every tanker through Hormuz, Bab el-Mandeb, Suez and the Cape, flags incidents the moment they happen, and gives traders an AI desk that is checked by code and approved by a human.</p>
+        <h1>What today's world news means for <span class="soft">your ISA</span>.</h1>
+        <p class="lede">Wars, tariffs, sanctions, elections, a tanker hit in the Strait of Hormuz. Gower Street watches the world and tells UK investors, in pounds, which of their holdings each event could hit.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="/app">Open the terminal <span class="arr">→</span></a>
-          <a class="btn btn-glass" href="#how">See how it works</a>
+          <a class="btn btn-primary" href="/isa">Check my ISA <span class="arr">→</span></a>
+          <a class="btn btn-glass" href="/app">Open the terminal</a>
         </div>
-        <p class="hero-note">Free to use · no sign-up · paper trading only</p>
+        <p class="hero-note">Free · no sign-up · your holdings never leave your browser</p>
         <div class="live-strip" id="live-strip" aria-live="polite"><span class="chip"><span class="skeleton"></span></span><span class="chip"><span class="skeleton"></span></span><span class="chip"><span class="skeleton"></span></span></div>
       </div>
       <div class="shot-wrap reveal">
@@ -67,10 +68,28 @@
       </div>
     </section>
 
+    <!-- FOR ISA INVESTORS -->
+    <section class="block" id="isa">
+      <div class="wrap">
+        <div class="kicker reveal">For UK investors</div>
+        <h2 class="reveal">Every headline, translated into pounds for your ISA.</h2>
+        <p class="sub reveal">Most investing apps tell you what happened. Gower Street tells you what it means for you: the events that matter this week, and how much each one could move the funds and shares you actually own.</p>
+        <div class="features">
+          <article class="fcard reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <h3>The world, filtered</h3><p>Claude reads hundreds of credited headlines and official statements, plus our live shipping alerts, and keeps only the events that could move UK portfolios.</p></article>
+          <article class="fcard reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M18 7c0-5.3-8-5.3-8 0v4M6 11h10M6 21h12M8 11c0 4-2 6-2 10"/></svg></div>
+            <h3>Priced in pounds, for you</h3><p>For each event: "if this gets worse, your ISA could move about −£310, mostly easyJet and your S&amp;P fund." Worked out from how each holding has really moved over five years.</p></article>
+          <article class="fcard reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <h3>Private by design</h3><p>No account and no broker login. Your holdings are saved only in your browser, and we never tell you to buy or sell: we show the exposure and the evidence.</p></article>
+        </div>
+        <div style="margin-top:36px" class="reveal"><a class="btn btn-primary" href="/isa">Check my ISA <span class="arr">→</span></a></div>
+      </div>
+    </section>
+
     <!-- PRODUCT -->
     <section class="block" id="product">
       <div class="wrap">
-        <div class="kicker reveal">The product</div>
+        <div class="kicker reveal">The engine underneath: Gower Street Terminal</div>
         <h2 class="reveal">Everything a desk needs when a chokepoint shuts.</h2>
         <p class="sub reveal">About a fifth of the world's oil passes through the Strait of Hormuz alone. When a chokepoint is threatened, prices move in minutes. Terminal puts the ships, the news and the markets on one screen, with an AI analyst that shows its working.</p>
         <div class="features">
@@ -183,12 +202,12 @@
   <footer class="site">
     <div class="wrap">
       <div class="cols">
-        <div><span class="wordmark" aria-label="Gower Street">gowerstreet</span><p class="tag">Risk intelligence for the world's oil chokepoints. Built at University College London.</p></div>
-        <div><h4>Product</h4><a href="/app">Terminal</a><a href="/app#/desk">AI trade desk</a><a href="/manual.pdf" target="_blank" rel="noopener">User manual</a></div>
+        <div><span class="wordmark" aria-label="Gower Street">gowerstreet</span><p class="tag">World events, priced for your ISA. Built at University College London.</p></div>
+        <div><h4>Product</h4><a href="/isa">My ISA</a><a href="/app">Terminal</a><a href="/app#/desk">AI trade desk</a><a href="/manual.pdf" target="_blank" rel="noopener">User manual</a></div>
         <div><h4>Company</h4><a href="/research">Research</a><a href="/about">About</a></div>
         <div><h4>Code</h4><a href="https://github.com/itsaminzare/gower-street-terminal" target="_blank" rel="noopener">GitHub</a></div>
       </div>
-      <div class="legal"><span>© 2026 Mohammadamin Zare · University College London</span><span>Delayed third-party data and AI analysis · paper trading only · not investment advice</span></div>
+      <div class="legal"><span>© 2026 Mohammadamin Zare · University College London</span><span>Delayed third-party data and AI analysis · information only, not financial advice</span></div>
     </div>
   </footer>
   <script src="/site.js"></script>
