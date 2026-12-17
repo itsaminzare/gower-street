@@ -1,7 +1,7 @@
 # Where we are (9 Nov 2026)
 
 ## Live and working
-- Site: https://gower-street-terminal-sg.onrender.com, running on **Anthropic Claude** (`ANALYST_MODEL`, Haiku 5.5 on the public site)
+- Site: https://gowerstreet.co.uk, running on **Anthropic Claude** (`ANALYST_MODEL`, Haiku 5.5 on the public site)
 - Ship feed (aisstream) connected; prices, news and official statements live
 - Trade desk on, with its approval record carried across deploys (`public-data/desk-snapshot.json`)
 - GitHub: https://github.com/itsaminzare/gower-street (README, logo, manual, evidence)

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://gower-street-terminal-sg.onrender.com"><img src="docs/logo.png" alt="gowerstreet" width="520"></a>
+  <a href="https://gowerstreet.co.uk"><img src="docs/logo.png" alt="gowerstreet" width="520"></a>
 </p>
 
 <h1 align="center">Gower Street</h1>
@@ -7,14 +7,14 @@
 <p align="center"><b>What today's world news means for your ISA, in pounds.</b></p>
 
 <p align="center">
-  <a href="https://gower-street-terminal-sg.onrender.com"><b>Website</b></a> ·
-  <a href="https://gower-street-terminal-sg.onrender.com/isa"><b>Check my ISA</b></a> ·
-  <a href="https://gower-street-terminal-sg.onrender.com/#how"><b>How it works</b></a><br>
+  <a href="https://gowerstreet.co.uk"><b>Website</b></a> ·
+  <a href="https://gowerstreet.co.uk/isa"><b>Check my ISA</b></a> ·
+  <a href="https://gowerstreet.co.uk/#how"><b>How it works</b></a><br>
   <i>Free hosting, so the first load after a quiet spell can take up to a minute.</i>
 </p>
 
 <p align="center">
-  <a href="https://gower-street-terminal-sg.onrender.com"><img src="docs/site-hero.jpg" alt="The Gower Street website" width="900"></a>
+  <a href="https://gowerstreet.co.uk"><img src="docs/site-hero.jpg" alt="The Gower Street website" width="900"></a>
 </p>
 
 Gower Street is for UK investors with a Stocks and Shares ISA. Every hour, Claude reads credited world news (wars, tariffs, sanctions, central banks, elections, energy) and live shipping alerts, and picks the events that could move UK portfolios. For each one it judges how far world shares, oil, gold, the pound and gilts would move if things get worse. Code then turns that into pounds for each of the visitor's own holdings.

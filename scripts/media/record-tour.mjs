@@ -7,7 +7,7 @@ import fs from "node:fs";
 
 const [OUT, W = 1920, H = 1080] = process.argv.slice(2);
 // TOUR_BASE records from another server (e.g. a local preview of an undeployed version)
-const B = process.env.TOUR_BASE || "https://gower-street-terminal-sg.onrender.com";
+const B = process.env.TOUR_BASE || "https://gowerstreet.co.uk";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(OUT, { recursive: true });
 

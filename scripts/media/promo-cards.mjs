@@ -23,7 +23,7 @@ const closeBody = (s) => `${liquidBg(23.9, 70, "radial-gradient(ellipse 70% 60% 
   <div class="in">
     <div class="wm" style="font-size:${96 * s}px">gowerstreet</div>
     <div class="k" style="margin-top:${10 * s}px">terminal · live now</div>
-    <div style="font:600 ${40 * s}px Inter;margin-top:${80 * s}px">gower-street-terminal-sg.onrender.com</div>
+    <div style="font:600 ${40 * s}px Inter;margin-top:${80 * s}px">gowerstreet.co.uk</div>
     <div style="font:500 ${28 * s}px Inter;color:rgba(236,253,245,.8);margin-top:${16 * s}px">github.com/itsaminzare/gower-street</div>
     <div style="font:500 ${24 * s}px Inter;color:rgba(236,253,245,.7);margin-top:${80 * s}px">Built by Mohammadamin Zare · University College London</div>
     <div style="font:500 ${18 * s}px Inter;color:rgba(236,253,245,.5);margin-top:${14 * s}px">Paper trading only · not investment advice</div>
@@ -42,7 +42,7 @@ if (FMT === "wide") {
     <div style="position:absolute;top:0;left:0;right:0;height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">
       <div class="wm" style="font-size:54px">gowerstreet</div><div class="k" style="font-size:24px">terminal</div></div>
     <div style="position:absolute;left:0;top:194px;width:${W}px;height:814px;background:#000;border-top:2px solid rgba(134,239,172,.45);border-bottom:2px solid rgba(134,239,172,.45)"></div>
-    <div style="position:absolute;bottom:26px;width:${W}px;text-align:center;font:500 20px Inter;color:rgba(236,253,245,.6)">gower-street-terminal-sg.onrender.com</div>`, true]);
+    <div style="position:absolute;bottom:26px;width:${W}px;text-align:center;font:500 20px Inter;color:rgba(236,253,245,.6)">gowerstreet.co.uk</div>`, true]);
   caps.filter((c) => c.text).forEach((c, i) => pages.push([`cap${i}.png`, 300, `<div style="height:300px;display:flex;flex-direction:column;align-items:center;padding-top:22px;text-align:center">
     <div style="width:64px;height:4px;border-radius:2px;background:#34d399;margin-bottom:18px"></div>
     <div style="font:600 44px/1.15 Inter;letter-spacing:-.02em;max-width:960px">${c.text}</div>
