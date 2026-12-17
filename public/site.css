@@ -303,3 +303,5 @@ canvas.liquid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; 
 @media (max-width: 720px) { .hero.dark.intro { padding-top: calc(100svh + 16px); } .hero.intro canvas.liquid { height: calc(100% - 170px); } }
 /* touch screens: no frosted-glass blur, which has to be recomputed every frame over the moving liquid */
 @media (pointer: coarse) { .nav.scrolled, .btn-glass, .chip, .fcard, .zcard, .stat, .dark .eyebrow { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } .nav.scrolled { background: rgba(244, 246, 241, .96); } }
+/* desktop: the menu bar runs to the screen edges instead of the centre column */
+@media (min-width: 721px) { .nav .wrap { width: calc(100% - 72px); max-width: none; } }
