@@ -259,9 +259,10 @@ export async function handleAccounts(req, res, p, { json, readBody, clientIp }) 
   if (!p.startsWith("/api/auth/") && p !== "/api/me" && !p.startsWith("/api/me/")) return false;
   res.setHeader("Cache-Control", "no-store");
   if (p === "/api/auth/config") { // tells pages whether to offer accounts, and whether this browser is signed in (no 401 noise)
-    let signedIn = false;
-    if (accounts.enabled) try { signedIn = !!(await currentUser(req)); } catch { /* database blip: treat as signed out */ }
-    json(res, 200, { enabled: accounts.enabled, signedIn }); return true;
+    let me = null;
+    if (accounts.enabled) try { me = await currentUser(req); } catch { /* database blip: treat as signed out */ }
+    const first = me ? String(me.u.data.name || "").trim().split(/\s+/)[0] : "";
+    json(res, 200, { enabled: accounts.enabled, signedIn: !!me, ...(me ? { firstName: first } : {}) }); return true;
   }
   if (!accounts.enabled) { json(res, 503, { error: "Accounts are not switched on yet." }); return true; }
   try {

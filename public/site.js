@@ -39,6 +39,15 @@
     if (location.pathname === "/account") a.classList.add("on");
     a.addEventListener("click", () => nav.classList.remove("open"));
     links.append(a);
+    // Signed in: say so next to the main button, so the account is always one click away
+    const cta = $(".nav-cta");
+    if (c.signedIn && cta) {
+      const me = document.createElement("a");
+      me.className = "nav-me"; me.href = "/account";
+      me.textContent = c.firstName ? `Hi, ${c.firstName}` : "My account";
+      me.title = "Your account";
+      cta.prepend(me);
+    }
   }).catch(() => {});
 
   // Live: this week's world events from the ISA scan (homepage only)
