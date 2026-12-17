@@ -14,14 +14,13 @@ float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.
 float fbm(vec2 p){ float v = 0.0, a = 0.5; mat2 m = mat2(1.6, 1.2, -1.2, 1.6); for (int i = 0; i < 3; i++) { v += a * noise(p); p = m * p; a *= 0.5; } return v; }
 void main(){
   // Ship's wake: each recent pointer position pushes the liquid aside and sends out a ring
-  vec2 m = gl_FragCoord.xy / u, disp = vec2(0.0); float foam = 0.0; // trail: x, y, age (s), strength
+  vec2 m = gl_FragCoord.xy / u, disp = vec2(0.0); // trail: x, y, age (s), strength
   for (int i = 0; i < 32; i++) {
     vec4 k = trail[i]; if (k.w <= 0.0) continue;
     vec2 dv = m - k.xy; float d = length(dv) + 1e-4, a = k.z, fade = k.w * exp(-a * 2.0);
     float wd = 0.04 + a * 0.025, push = exp(-d * d / (wd * wd));
     float rr = 0.015 + a * 0.08, rw = 0.012 + a * 0.01, ring = exp(-(d - rr) * (d - rr) / (rw * rw));
     disp += dv * push * (1.0 / (1.0 + a * 3.0)) * fade + dv / (d + 0.02) * ring * 0.012 * fade;
-    foam += ring * 0.18 * fade;
   }
   vec2 p = (m + disp) * 0.85 + seed;
   float s = t * 0.045;
@@ -36,7 +35,6 @@ void main(){
   col = mix(col, lite, smoothstep(0.5, 0.9, b));
   col += glow * pow(b, 7.0) * 0.4;
   col *= shade;
-  col += glow * min(foam, 1.0) * 0.08;
   vec2 c = gl_FragCoord.xy / r - 0.5; col *= 1.0 - 0.3 * dot(c, c);
   gl_FragColor = vec4(col, 1.0);
 }`;
