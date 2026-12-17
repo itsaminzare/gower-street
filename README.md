@@ -2,16 +2,14 @@
   <a href="https://gower-street-terminal-sg.onrender.com"><img src="docs/logo.png" alt="gowerstreet" width="520"></a>
 </p>
 
-<h1 align="center">Gower Street Terminal</h1>
+<h1 align="center">Gower Street</h1>
 
 <p align="center"><b>What today's world news means for your ISA, in pounds.</b></p>
 
 <p align="center">
   <a href="https://gower-street-terminal-sg.onrender.com"><b>Website</b></a> ·
-  <a href="https://gower-street-terminal-sg.onrender.com/isa"><b>My ISA</b></a> ·
-  <a href="https://gower-street-terminal-sg.onrender.com/app"><b>Open the terminal</b></a> ·
-  <a href="docs/Gower-Street-Terminal-Manual.pdf"><b>User manual</b></a> ·
-  <a href="https://gower-street-terminal-sg.onrender.com/research"><b>Research</b></a><br>
+  <a href="https://gower-street-terminal-sg.onrender.com/isa"><b>Check my ISA</b></a> ·
+  <a href="https://gower-street-terminal-sg.onrender.com/#how"><b>How it works</b></a><br>
   <i>Free hosting, so the first load after a quiet spell can take up to a minute.</i>
 </p>
 
@@ -19,11 +17,24 @@
   <a href="https://gower-street-terminal-sg.onrender.com"><img src="docs/site-hero.jpg" alt="The Gower Street website" width="900"></a>
 </p>
 
-**My ISA** (`/isa`) is for UK investors with a Stocks and Shares ISA. Claude reads credited world news (wars, tariffs, sanctions, central banks, elections, energy) and the terminal's live shipping alerts, picks the events that could move UK portfolios, and judges how far world shares, oil, gold, the pound and gilts would move if each one escalates. Code then turns that into pounds for each of the visitor's holdings, using sensitivities measured from five years of weekly prices (`scripts/isa-betas.mjs` writes `public-data/isa-betas.json`). Holdings are kept only in the visitor's browser. Information only, never a buy or sell tip.
+Gower Street is for UK investors with a Stocks and Shares ISA. Every hour, Claude reads credited world news (wars, tariffs, sanctions, central banks, elections, energy) and live shipping alerts, and picks the events that could move UK portfolios. For each one it judges how far world shares, oil, gold, the pound and gilts would move if things get worse. Code then turns that into pounds for each of the visitor's own holdings.
 
-Underneath it runs the terminal: Gower Street tracks every tanker through the **Strait of Hormuz**, **Bab el-Mandeb**, the **Suez Canal** and the **Cape of Good Hope**, flags incidents the moment they happen, and gives traders an AI desk whose every proposal is computed, risk-checked and audited in code, and approved by a human. It brings together live shipping data, verified news and official statements, and energy prices.
+- **Your ISA, in pounds.** Pick from 50 popular UK funds, trusts and shares and type roughly what each is worth. Each event card shows what it could do to your ISA, and which holdings drive it.
+- **Measured, not guessed.** Each holding's sensitivity to the five markets comes from five years of weekly prices (`scripts/isa-betas.mjs` writes `public-data/isa-betas.json`). Weak fits lean towards their sector's typical behaviour.
+- **Private.** No account and no broker login: holdings are kept only in the visitor's browser.
+- **Information, not advice.** It never says buy or sell. Every event lists its sources, and unverified reports are labelled.
 
-Built by **Mohammadamin Zare** at University College London. The idea came from a simple question: when a tanker is hit in the Persian Gulf, what should a trader actually do, and how would they know whether they were right?
+<p align="center">
+  <img src="docs/isa-event.png" alt="A My ISA event card: Iran war escalates with tanker attacks in Hormuz, and what it could do to an example £20,000 ISA" width="900">
+</p>
+
+Built by **Mohammadamin Zare** at University College London. It started with one question: when a tanker is hit in the Persian Gulf, what does it actually mean? The terminal below answered it for oil traders; My ISA answers it for ordinary UK savers.
+
+---
+
+# The engine underneath: the terminal
+
+The terminal still runs at `/app`, though the website no longer links to it. It tracks every tanker through the **Strait of Hormuz**, **Bab el-Mandeb**, the **Suez Canal** and the **Cape of Good Hope**, flags incidents the moment they happen, and feeds those shipping alerts into the ISA event scan. It also has an AI trade desk whose every proposal is computed, risk-checked and audited in code, and approved by a human. It was first built for the Agentverse 2026 Finance Track; everything below documents it.
 
 ## Demo
 
@@ -45,9 +56,9 @@ Built by **Mohammadamin Zare** at University College London. The idea came from 
 
 A 30-second motion-graphics film on the site's moving green glow: why oil chokepoints matter, what Gower Street does, and the evidence behind it. It is drawn frame by frame from [`scripts/media/film/film.html`](scripts/media/film/film.html) and rendered with [`render-film.mjs`](scripts/media/film/render-film.mjs).
 
-## Website and app
+## The app
 
-The address opens the **website**: what the product does, how it works, live numbers for each chokepoint, the research and the team. **Open the terminal** goes to the **app** at `/app`, which has a sidebar of pages:
+The terminal is the **app** at `/app`, which has a sidebar of pages:
 
 | | |
 |---|---|
@@ -60,7 +71,7 @@ Also: **Markets** (prices, futures curve, chokepoint flows, disruption scenario)
 
 <a href="docs/Gower-Street-Terminal-Manual.pdf"><img src="docs/manual-cover.png" alt="Getting started on Gower Street Terminal" width="200" align="right"></a>
 
-**[Getting started on Gower Street Terminal](docs/Gower-Street-Terminal-Manual.pdf)** (PDF, 16 pages) walks through the website and every page of the app: the chokepoint risk cards, ship maps, incident alerts, the AI trade desk and its risk limits, the AI analyst, markets, news and official statements, the research, using it on a phone, a quick reference and the evidence.
+**[Getting started on Gower Street Terminal](docs/Gower-Street-Terminal-Manual.pdf)** (PDF, 16 pages) walks through every page of the app: the chokepoint risk cards, ship maps, incident alerts, the AI trade desk and its risk limits, the AI analyst, markets, news and official statements, the research, using it on a phone, a quick reference and the evidence.
 
 It can also be downloaded inside the terminal from **User manual** at the bottom of the sidebar.
 
@@ -147,7 +158,7 @@ npm install
 npm start
 ```
 
-Open http://localhost:8787 for the website and http://localhost:8787/app for the terminal. `npm run demo` runs with clearly labelled simulated ships instead of live AIS.
+Open http://localhost:8787 for the website, http://localhost:8787/isa for My ISA and http://localhost:8787/app for the terminal. `npm run demo` runs with clearly labelled simulated ships instead of live AIS.
 
 Copy `.env.example` to `.env` to add keys. All are optional; any panel without its key says so instead of showing invented data.
 
