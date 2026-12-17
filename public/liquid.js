@@ -6,7 +6,7 @@
 (() => {
   const FRAG = `
 precision highp float;
-uniform vec2 r; uniform float t; uniform float seed; uniform float u; uniform vec4 trail[48]; uniform float n;
+uniform vec2 r; uniform float t; uniform float seed; uniform float u; uniform vec4 trail[64]; uniform float n;
 vec2 hash(vec2 p){ p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3))); return -1.0 + 2.0 * fract(sin(p) * 43758.5453); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
   return mix(mix(dot(hash(i), f), dot(hash(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0)), u.x),
@@ -15,7 +15,7 @@ float fbm(vec2 p){ float v = 0.0, a = 0.5; mat2 m = mat2(1.6, 1.2, -1.2, 1.6); f
 void main(){
   // Ship's wake: each recent pointer position pushes the liquid aside and sends out a ring
   vec2 m = gl_FragCoord.xy / u, disp = vec2(0.0); // trail: x, y, age (s), strength
-  for (int i = 0; i < 48; i++) {
+  for (int i = 0; i < 64; i++) {
     if (float(i) >= n) break; // only the live trail points; none at all on phones
     vec4 k = trail[i];
     vec2 dv = m - k.xy; float d = length(dv) + 1e-4, a = k.z, fade = k.w * exp(-a * 0.85);
@@ -57,7 +57,7 @@ void main(){
     const loc = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t"), uU = gl.getUniformLocation(pr, "u"), uTrail = gl.getUniformLocation(pr, "trail"), uN = gl.getUniformLocation(pr, "n");
     const fine = matchMedia("(pointer: fine)").matches; // a mouse: phones and tablets get no wake and a lighter render
-    const wake = "wake" in canvas.dataset && !still && fine, pts = [], buf = new Float32Array(192);
+    const wake = "wake" in canvas.dataset && !still && fine, pts = [], buf = new Float32Array(256);
     const sc = wake ? 0.8 : fine ? SCALE : 0.35; // the wake has fine detail, so its canvas renders sharper
     let unit = 1;
     gl.uniform1f(gl.getUniformLocation(pr, "seed"), Number(canvas.dataset.seed || i * 3.7));
@@ -78,11 +78,16 @@ void main(){
       const dist = last ? Math.hypot(x - last.x, y - last.y) : 99;
       if (dist < 9) return;
       const speed = last ? dist / Math.max(16, now - last.t) : 0.5;
-      pts.push({ x, y, t: now, s: Math.min(1, Math.max(0.3, speed * 1.4)) }); if (pts.length > 48) pts.shift();
+      pts.push({ x, y, t: now, s: Math.min(1, Math.max(0.3, speed * 1.4)) }); if (pts.length > 64) pts.shift();
     }, { passive: true });
     function trail(now) {
       let k = 0;
-      for (const q of pts) { const a = (now - q.t) / 1000; if (a < 5) buf.set([q.x / unit, q.y / unit, a, q.s], 4 * k++); }
+      // taper the tail so the wake has no visible end: the oldest points and the last seconds of life fade to nothing
+      pts.forEach((q, j) => {
+        const a = (now - q.t) / 1000; if (a >= 5) return;
+        const tail = Math.min(1, (j + 1) / 20), late = Math.min(1, (5 - a) / 2);
+        buf.set([q.x / unit, q.y / unit, a, q.s * tail * late * late], 4 * k++);
+      });
       gl.uniform4fv(uTrail, buf); gl.uniform1f(uN, k);
     }
     function draw(now) {
