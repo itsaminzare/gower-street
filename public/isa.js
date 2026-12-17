@@ -105,7 +105,7 @@
           <p class="pe">${esc(e.plain_english)}</p>
           <div class="scen" aria-label="If it escalates over about two weeks">${scen}</div>
           <details><summary>What is happening, and the sources</summary>
-            <p>${esc(e.detail)}</p><p><b>Sources:</b> ${e.sources.map(esc).join(", ")}</p><p><b>What to watch:</b> ${esc(e.watch)}</p>
+            <p>${esc(e.detail)}</p>${e.links?.length ? `<p><b>Sources</b></p><ul class="src">${e.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a> <span>${esc(l.name)}</span></li>`).join("")}</ul>` : `<p><b>Sources:</b> ${e.sources.map(esc).join(", ")}</p>`}<p><b>What to watch:</b> ${esc(e.watch)}</p>
             ${e.sector_effects.length ? `<p>${e.sector_effects.map((s) => `<b>${esc(U.sectors[s.sector])}:</b> ${esc(s.why)}`).join("<br>")}</p>` : ""}</details>
         </div>
         <div class="impact">

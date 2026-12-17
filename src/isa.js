@@ -76,6 +76,7 @@ const SYSTEM = `You are the event analyst for an app used by ordinary UK investo
 How to work:
 - Pick at most 6 events, the ones that matter most for UK investors' portfolios right now. Merge headlines about the same story into one event. Skip stories with no plausible market effect.
 - Attribute every claim to its outlet by name ("Reuters reports..."). Official statements are each party's position, not fact. Never invent events that are not in the input.
+- source_refs: list the ref of each feed item you relied on (every headline and statement in the input has one, e.g. w12, c3, s5), most important first, 2-6 of them. Only refs that appear in the input.
 - The scenario is an escalation case over about two weeks, not a forecast of what will happen: how far each factor would move if the event gets meaningfully worse. Use plain percentages (e.g. oil +8 means Brent 8% higher). Use 0 when a factor would not move. Be realistic and use market history as a guide: most events move world shares by less than 3%.
 - Factors: world = global shares in pounds; oil = Brent crude; gold = gold price; gbp = pound against the dollar (+ = stronger pound); gilts = UK government bond prices (they FALL when UK interest rates rise).
 - sector_effects: only for extra moves in specific sectors beyond what the factors already capture (e.g. defence +4 on higher military spending, airlines -5 on airspace closures). Keep the list short; leave it empty if the factors cover it.
@@ -90,7 +91,7 @@ const SCHEMA = {
       type: "array",
       items: {
         type: "object", additionalProperties: false,
-        required: ["title", "category", "status", "plain_english", "detail", "sources", "confidence", "scenario", "sector_effects", "watch"],
+        required: ["title", "category", "status", "plain_english", "detail", "sources", "source_refs", "confidence", "scenario", "sector_effects", "watch"],
         properties: {
           title: { type: "string", description: "Short headline for the event, 4-10 words" },
           category: { type: "string", enum: ["conflict", "shipping", "trade", "sanctions", "central_bank", "politics", "energy", "other"] },
@@ -98,6 +99,7 @@ const SCHEMA = {
           plain_english: { type: "string" },
           detail: { type: "string", description: "2-4 sentences of what is happening, with sources named" },
           sources: { type: "array", items: { type: "string" } },
+          source_refs: { type: "array", items: { type: "string" }, description: "The ref of every feed item this event rests on (e.g. w12, c3, s5), most important first" },
           confidence: { type: "string", enum: ["confirmed", "likely", "unverified"] },
           scenario: {
             type: "object", additionalProperties: false, required: ["world", "oil", "gold", "gbp", "gilts"],
@@ -129,15 +131,20 @@ export function eventsView() {
     enabled: analyst.enabled, restoredFrom: isa.restoredFrom };
 }
 
+// Each feed item gets a short ref; Claude cites refs and code turns them into the real links, so no URL is ever written by the model
+let refs = new Map();
 function input() {
   const hrs = (t) => ((Date.now() - Date.parse(t)) / 36e5).toFixed(1) + "h ago";
+  refs = new Map();
+  const ref = (p, i, name, title, url) => { const r = p + i; if (/^https?:\/\//.test(url || "")) refs.set(r, { name, title, url }); return r; };
+  const world = worldNews.slice(0, 90), ship = chokepointNews.slice(0, 30), official = statements.slice(0, 20);
   return JSON.stringify({
     generated_utc: new Date().toISOString(),
-    world_headlines: worldNews.slice(0, 90).map((n) => ({ outlet: n.source, when: hrs(n.published), title: n.title })),
-    shipping_chokepoint_headlines: chokepointNews.slice(0, 30).map((n) => ({ outlet: n.source, when: hrs(n.published), region: n.region, title: n.title })),
+    world_headlines: world.map((n, i) => ({ ref: ref("w", i, n.source, n.title, n.url), outlet: n.source, when: hrs(n.published), title: n.title })),
+    shipping_chokepoint_headlines: ship.map((n, i) => ({ ref: ref("c", i, n.source, n.title, n.url), outlet: n.source, when: hrs(n.published), region: n.region, title: n.title })),
     chokepoint_alerts_24h: getAlerts().filter((a) => Date.now() - Date.parse(a.time) < 864e5 && a.severity !== "info").slice(0, 20)
       .map((a) => ({ when: hrs(a.time), severity: a.severity, zone: a.zone, title: a.title, source: a.source })),
-    official_statements: statements.slice(0, 20).map((s) => ({ body: s.org, when: hrs(s.published), title: s.title })),
+    official_statements: official.map((s, i) => ({ ref: ref("s", i, s.org, s.title, s.url), body: s.org, when: hrs(s.published), title: s.title })),
     prices: Object.values(prices).map((p) => ({ name: p.label, price: +p.price?.toFixed(2), day_change_pct: +p.pct?.toFixed(2) })),
     previous_events: isa.events.map((e) => ({ title: e.title, status: e.status })),
   });
@@ -155,8 +162,9 @@ export async function runEvents(reason = "scheduled") {
   try {
     const { data, model } = await structuredCall({ system: SYSTEM, user: `Trigger: ${reason}.\n\nLive feed:\n${input()}`, schema: SCHEMA, maxTokens: 12000 });
     const now = new Date().toISOString();
-    isa.events = data.events.slice(0, 6).map((e) => ({
+    isa.events = data.events.slice(0, 6).map(({ source_refs, ...e }) => ({
       ...e,
+      links: [...new Set(source_refs || [])].map((r) => refs.get(String(r).trim())).filter(Boolean).slice(0, 8),
       id: hashId(e.title.toLowerCase()),
       scenario: Object.fromEntries(FACTORS.map((f) => [f.id, +clamp(e.scenario[f.id], LIMIT[f.id]).toFixed(1)])),
       sector_effects: e.sector_effects.filter((s) => SECTORS[s.sector]).slice(0, 5).map((s) => ({ ...s, pct: +clamp(s.pct, LIMIT.sector).toFixed(1) })),
