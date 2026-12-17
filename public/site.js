@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Mohammadamin Zare, University College London. All rights reserved. See LICENSE.
-// Website behaviour: nav state, reveal-on-scroll, the product tour, and live numbers from /api/summary.
+// Website behaviour: nav state, reveal-on-scroll, the product tour, and this week's events from /api/isa/events.
 (() => {
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -27,32 +27,19 @@
     const u = $("#tour-url"); if (u) u.textContent = "gower-street-terminal-sg.onrender.com" + (b.dataset.img.includes("isa") ? "/isa" : "/app");
   }));
 
-  // Live numbers (homepage only)
-  const strip = $("#live-strip"), zonesEl = $("#zones");
-  if (!strip && !zonesEl) return;
-  const LVL = { high: "High risk", elevated: "Elevated", normal: "Normal" };
-  const pct = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(0) + "%";
+  // Live: this week's world events from the ISA scan (homepage only)
+  const strip = $("#live-strip");
+  if (!strip) return;
+  const STATUS = { escalating: "Escalating", developing: "Developing", easing: "Easing", steady: "Steady" };
   async function load() {
     let d;
-    try { const r = await fetch("/api/summary", { cache: "no-store" }); if (!r.ok) throw 0; d = await r.json(); }
-    catch { if (strip) strip.innerHTML = `<span class="chip">Live data is waking up. <a href="/app" style="margin-left:4px">Open the terminal →</a></span>`; return; }
-    const worst = d.zones.find((z) => z.level === "high") || d.zones.find((z) => z.level === "elevated");
-    if (worst) { $("#hero-dot").classList.toggle("red", worst.level === "high"); $("#hero-eyebrow").textContent = `Live · ${worst.name}: ${LVL[worst.level].toLowerCase()}`; }
-    if (strip) {
-      const chips = d.zones.filter((z) => z.level !== "normal").slice(0, 2).map((z) =>
-        `<a class="chip" href="/app#/ships"><span class="lvl ${z.level}">${LVL[z.level]}</span><b>${esc(z.name)}</b>${z.tankerChangePct != null ? `<span class="n ${z.tankerChangePct < 0 ? "down" : "up"}">${pct(z.tankerChangePct)}</span> tankers` : ""}</a>`);
-      if (d.brent) chips.push(`<a class="chip" href="/app#/markets"><b>Brent</b><span class="n">$${d.brent.price.toFixed(2)}</span><span class="n ${d.brent.pct < 0 ? "down" : "up"}">${d.brent.pct < 0 ? "▼" : "▲"} ${Math.abs(d.brent.pct).toFixed(2)}%</span></a>`);
-      chips.push(`<a class="chip" href="/app#/ships"><b class="n">${d.ships}</b> ships tracked${d.demo ? " (simulated)" : ""}</a>`);
-      strip.innerHTML = chips.join("");
-    }
-    if (zonesEl) {
-      zonesEl.innerHTML = d.zones.map((z) => `<a class="zcard ${z.level} reveal in" href="/app#/ships">
-        <div class="top"><h3>${esc(z.name)}</h3><span class="lvl ${z.level}">${LVL[z.level]}</span></div>
-        <div class="big ${z.tankerChangePct != null && z.tankerChangePct <= -15 ? "down" : ""}">${z.tankerChangePct != null ? pct(z.tankerChangePct) : "–"}</div>
-        <div class="lab">tanker transits vs 90-day average</div>
-        <div class="meta"><span><b>${z.ships}</b> ships</span><span><b>${z.alerts24h}</b> alerts 24 h</span></div></a>`).join("");
-      $("#zones-updated").textContent = `Updated ${new Date(d.updated).toUTCString().slice(17, 22)} UTC · transits from IMF PortWatch, ships from live AIS${d.demo ? " (simulated in this demo)" : ""}.`;
-    }
+    try { const r = await fetch("/api/isa/events", { cache: "no-store" }); if (!r.ok) throw 0; d = await r.json(); } catch { d = null; }
+    const ev = (d && d.events) || [];
+    if (!ev.length) { strip.innerHTML = `<a class="chip" href="/isa#events">This week's world events are being read. See them on My ISA →</a>`; return; }
+    $("#hero-eyebrow").textContent = `Live · ${ev.length} world event${ev.length === 1 ? "" : "s"} priced for UK investors`;
+    $("#hero-dot").classList.toggle("red", ev.some((e) => e.status === "escalating"));
+    strip.innerHTML = ev.slice(0, 3).map((e) =>
+      `<a class="chip" href="/isa#events"><span class="lvl ${e.status === "escalating" ? "high" : e.status === "developing" ? "elevated" : "normal"}">${esc(STATUS[e.status] || e.status || "")}</span><b>${esc(e.title)}</b></a>`).join("");
   }
-  load(); setInterval(load, 60_000);
+  load(); setInterval(load, 300_000);
 })();
