@@ -24,6 +24,7 @@
   tabs.forEach((b) => b.addEventListener("click", () => {
     tabs.forEach((t) => t.classList.toggle("on", t === b));
     $("#tour-img").src = b.dataset.img; $("#tour-cap").textContent = b.dataset.cap;
+    const u = $("#tour-url"); if (u) u.textContent = "gower-street-terminal-sg.onrender.com" + (b.dataset.img.includes("isa") ? "/isa" : "/app");
   }));
 
   // Live numbers (homepage only)
