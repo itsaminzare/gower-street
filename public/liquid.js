@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Mohammadamin Zare, University College London. All rights reserved. See LICENSE.
 // Liquid green background: domain-warped noise drawn as glossy satin bands, animated slowly on the GPU.
-// A canvas with data-wake also parts around the pointer like water around a ship's bow.
+// With a mouse, every liquid canvas also parts around the pointer like water around a ship's bow.
 // Any <canvas class="liquid"> gets one. Renders at reduced resolution and only while on screen;
 // with reduced motion (or no WebGL) it shows a still frame or the CSS gradient behind the canvas.
 (() => {
@@ -57,7 +57,7 @@ void main(){
     const loc = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t"), uU = gl.getUniformLocation(pr, "u"), uTrail = gl.getUniformLocation(pr, "trail"), uN = gl.getUniformLocation(pr, "n");
     const fine = matchMedia("(pointer: fine)").matches; // a mouse: phones and tablets get no wake and a lighter render
-    const wake = "wake" in canvas.dataset && !still && fine, pts = [], buf = new Float32Array(256);
+    const wake = !still && fine, pts = [], buf = new Float32Array(256);
     const sc = wake ? 0.8 : fine ? SCALE : 0.35; // the wake has fine detail, so its canvas renders sharper
     let unit = 1;
     gl.uniform1f(gl.getUniformLocation(pr, "seed"), Number(canvas.dataset.seed || i * 3.7));
