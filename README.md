@@ -36,26 +36,6 @@ Built by **Mohammadamin Zare** at University College London. It started with one
 
 The terminal still runs at `/app`, though the website no longer links to it. It tracks every tanker through the **Strait of Hormuz**, **Bab el-Mandeb**, the **Suez Canal** and the **Cape of Good Hope**, flags incidents the moment they happen, and feeds those shipping alerts into the ISA event scan. It also has an AI trade desk whose every proposal is computed, risk-checked and audited in code, and approved by a human. It was first built for the Agentverse 2026 Finance Track; everything below documents it.
 
-## Demo
-
-<p align="center">
-  <a href="docs/gower-street-promo.mp4">
-    <img src="docs/promo.webp" alt="Gower Street Terminal tour" width="900">
-  </a><br>
-  <b><a href="docs/gower-street-promo.mp4">▶ Watch in full HD</a></b>
-</p>
-
-### The film
-
-<p align="center">
-  <a href="docs/gower-street-film.mp4">
-    <img src="docs/film.webp" alt="Gower Street: the 30-second film" width="380">
-  </a><br>
-  <b><a href="docs/gower-street-film.mp4">▶ Watch the film (30 s)</a></b>
-</p>
-
-A 30-second motion-graphics film on the site's moving green glow: why oil chokepoints matter, what Gower Street does, and the evidence behind it. It is drawn frame by frame from [`scripts/media/film/film.html`](scripts/media/film/film.html) and rendered with [`render-film.mjs`](scripts/media/film/render-film.mjs).
-
 ## The app
 
 The terminal is the **app** at `/app`, which has a sidebar of pages:
