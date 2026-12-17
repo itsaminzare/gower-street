@@ -59,12 +59,7 @@ footer.site .wordmark { font-size: 24px; }
 /* ---- hero ---- */
 .hero { position: relative; padding: 150px 0 40px; text-align: center; }
 .hero .wrap { position: relative; z-index: 1; }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; border-radius: 999px; background: rgba(255, 255, 255, .7);
-  border: 1px solid rgba(255, 255, 255, .95); box-shadow: var(--shadow); font: 700 13px var(--ui); letter-spacing: -.01em; color: var(--ink-2); }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(14, 159, 110, .6); animation: ping 1.8s infinite; }
-.dot.red { background: var(--red); box-shadow: 0 0 0 0 rgba(229, 72, 77, .6); animation-name: pingr; }
-@keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(14, 159, 110, 0); } 100% { box-shadow: 0 0 0 0 rgba(14, 159, 110, 0); } }
-@keyframes pingr { 70% { box-shadow: 0 0 0 9px rgba(229, 72, 77, 0); } 100% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0); } }
+.eyebrow { display: inline-block; font: 600 14px var(--ui); letter-spacing: 0; color: var(--ink-2); }
 h1 { font: 700 clamp(40px, 6.6vw, 82px)/1.02 var(--ui); letter-spacing: -.045em; margin: 26px auto 22px; max-width: 980px; color: var(--ink); }
 h1 .soft { color: var(--green-ink); }
 .lede { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; color: var(--ink-2); max-width: 720px; margin: 0 auto; }
@@ -262,7 +257,7 @@ canvas.liquid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; 
 .dark h1 .soft { color: #86efac; }
 .dark .lede, .dark .sub { color: rgba(236, 253, 245, .82); }
 .dark .kicker { color: #86efac; }
-.dark .eyebrow { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #ecfdf5; box-shadow: none; backdrop-filter: blur(10px); }
+.dark .eyebrow { color: rgba(236, 253, 245, .78); }
 .dark .hero-note { color: rgba(236, 253, 245, .62); }
 .dark .btn-primary { background: #fff; color: var(--deep); box-shadow: none; }
 .dark .btn-primary:hover { background: #ecfdf5; box-shadow: none; }

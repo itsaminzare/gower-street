@@ -118,9 +118,8 @@
 
   async function getEvents() {
     try { EV = await (await fetch("/api/isa/events", { cache: "no-store" })).json(); } catch { EV = { events: [], enabled: true }; }
-    const n = EV.events?.length || 0, worst = EV.events?.some((e) => e.status === "escalating");
-    $("#isa-dot").classList.toggle("red", !!worst);
-    $("#isa-eyebrow").textContent = n ? `Live · ${n} world event${n > 1 ? "s" : ""} that could move UK portfolios` : "Live · watching world events";
+    const n = EV.events?.length || 0;
+    $("#isa-eyebrow").textContent = n ? `${EV.generated ? `Updated ${new Date(EV.generated).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · ` : ""}${n} world event${n > 1 ? "s" : ""} that could move UK portfolios` : "World events, priced every hour";
     $("#ev-updated").textContent = EV.generated ? `Updated ${new Date(EV.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · scenarios are "if it gets worse over about two weeks", not forecasts${EV.model ? ` · ${EV.model}` : ""}` : "";
     renderEvents();
   }

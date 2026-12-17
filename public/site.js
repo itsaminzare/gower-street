@@ -36,8 +36,7 @@
     try { const r = await fetch("/api/isa/events", { cache: "no-store" }); if (!r.ok) throw 0; d = await r.json(); } catch { d = null; }
     const ev = (d && d.events) || [];
     if (!ev.length) { strip.innerHTML = `<a class="chip" href="/isa#events">This week's world events are being read. See them on My ISA →</a>`; return; }
-    $("#hero-eyebrow").textContent = `Live · ${ev.length} world event${ev.length === 1 ? "" : "s"} priced for UK investors`;
-    $("#hero-dot").classList.toggle("red", ev.some((e) => e.status === "escalating"));
+    $("#hero-eyebrow").textContent = `${d.generated ? `Updated ${new Date(d.generated).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · ` : ""}${ev.length} world event${ev.length === 1 ? "" : "s"} priced for UK investors`;
     strip.innerHTML = ev.slice(0, 3).map((e) =>
       `<a class="chip" href="/isa#events"><span class="lvl ${e.status === "escalating" ? "high" : e.status === "developing" ? "elevated" : "normal"}">${esc(STATUS[e.status] || e.status || "")}</span><b>${esc(e.title)}</b></a>`).join("");
   }
