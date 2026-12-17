@@ -21,7 +21,7 @@ void main(){
     vec2 dv = m - k.xy; float d = length(dv) + 1e-4, a = k.z, fade = k.w * exp(-a * 0.85);
     float wd = 0.035 + a * 0.05, push = exp(-d * d / (wd * wd)); // the wake widens as it ages
     float rr = 0.015 + a * 0.09, rw = 0.012 + a * 0.02, ring = exp(-(d - rr) * (d - rr) / (rw * rw));
-    disp += dv * push * (1.0 / (1.0 + a * 1.6)) * fade + dv / (d + 0.02) * ring * 0.01 * fade / (1.0 + a);
+    disp += dv * push * (1.5 / (1.0 + a * 1.6)) * fade + dv / (d + 0.02) * ring * 0.016 * fade / (1.0 + a);
   }
   vec2 p = (m + disp) * 0.85 + seed;
   float s = t * 0.045;
