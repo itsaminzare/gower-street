@@ -24,7 +24,7 @@ const closeBody = (s) => `${liquidBg(23.9, 70, "radial-gradient(ellipse 70% 60% 
     <div class="wm" style="font-size:${96 * s}px">gowerstreet</div>
     <div class="k" style="margin-top:${10 * s}px">terminal · live now</div>
     <div style="font:600 ${40 * s}px Inter;margin-top:${80 * s}px">gower-street-terminal-sg.onrender.com</div>
-    <div style="font:500 ${28 * s}px Inter;color:rgba(236,253,245,.8);margin-top:${16 * s}px">github.com/itsaminzare/gower-street-terminal</div>
+    <div style="font:500 ${28 * s}px Inter;color:rgba(236,253,245,.8);margin-top:${16 * s}px">github.com/itsaminzare/gower-street</div>
     <div style="font:500 ${24 * s}px Inter;color:rgba(236,253,245,.7);margin-top:${80 * s}px">Built by Mohammadamin Zare · University College London</div>
     <div style="font:500 ${18 * s}px Inter;color:rgba(236,253,245,.5);margin-top:${14 * s}px">Paper trading only · not investment advice</div>
   </div>`;

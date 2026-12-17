@@ -17,7 +17,7 @@ const TREASURY = [
   "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
   "https://www.treasury.gov/ofac/downloads/sdn.csv",
 ];
-const GITHUB_COPY = "https://raw.githubusercontent.com/itsaminzare/gower-street-terminal/main/public-data/ofac-vessels.json";
+const GITHUB_COPY = "https://raw.githubusercontent.com/itsaminzare/gower-street/main/public-data/ofac-vessels.json";
 export const BUNDLED = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public-data", "ofac-vessels.json");
 
 // Minimal CSV line parser (quoted fields, OFAC uses -0- for empty)

@@ -2,7 +2,7 @@
 # Publish the committed code to a Hugging Face Space.
 # Spaces need a YAML header at the top of README.md, so this builds a one-off copy with that header
 # and force-pushes it to the Space. GitHub's README stays unchanged.
-#   Usage:  .\deploy\push-to-hf.ps1 -Space itsaminzare/gower-street-terminal
+#   Usage:  .\deploy\push-to-hf.ps1 -Space itsaminzare/gower-street
 param([Parameter(Mandatory)] [string] $Space)
 $ErrorActionPreference = "Stop"
 $git = "C:\Program Files\Git\cmd\git.exe"
@@ -19,7 +19,7 @@ try {
   $sha = (& $git -C $root rev-parse --short HEAD).Trim()
   & $git -C $tmp init -q -b main
   & $git -C $tmp -c user.name="Mohammadamin Zare" -c user.email="aminzare2005@gmail.com" add -A
-  & $git -C $tmp -c user.name="Mohammadamin Zare" -c user.email="aminzare2005@gmail.com" commit -q -m "Deploy $sha from GitHub itsaminzare/gower-street-terminal"
+  & $git -C $tmp -c user.name="Mohammadamin Zare" -c user.email="aminzare2005@gmail.com" commit -q -m "Deploy $sha from GitHub itsaminzare/gower-street"
   Write-Host "Pushing $sha to https://huggingface.co/spaces/$Space ..."
   & $git -C $tmp push --force "https://huggingface.co/spaces/$Space" main
   if ($LASTEXITCODE -ne 0) { throw "git push failed" }
