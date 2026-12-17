@@ -17,11 +17,11 @@ void main(){
   vec2 m = gl_FragCoord.xy / u, disp = vec2(0.0); float foam = 0.0; // trail: x, y, age (s), strength
   for (int i = 0; i < 32; i++) {
     vec4 k = trail[i]; if (k.w <= 0.0) continue;
-    vec2 dv = m - k.xy; float d = length(dv) + 1e-4, a = k.z, fade = k.w * exp(-a * 1.8);
-    float wd = 0.09 + a * 0.08, push = exp(-d * d / (wd * wd));
-    float rr = 0.03 + a * 0.12, rw = 0.04 + a * 0.03, ring = exp(-(d - rr) * (d - rr) / (rw * rw));
-    disp += dv * push * (0.22 / (1.0 + a * 3.0)) * fade + dv / (d + 0.05) * ring * 0.006 * fade;
-    foam += ring * 0.08 * fade;
+    vec2 dv = m - k.xy; float d = length(dv) + 1e-4, a = k.z, fade = k.w * exp(-a * 2.6);
+    float wd = 0.028 + a * 0.02, push = exp(-d * d / (wd * wd));
+    float rr = 0.01 + a * 0.07, rw = 0.01 + a * 0.008, ring = exp(-(d - rr) * (d - rr) / (rw * rw));
+    disp += dv * push * (0.45 / (1.0 + a * 4.0)) * fade + dv / (d + 0.02) * ring * 0.004 * fade;
+    foam += ring * 0.06 * fade;
   }
   vec2 p = (m + disp) * 0.85 + seed;
   float s = t * 0.045;
@@ -58,6 +58,7 @@ void main(){
     const loc = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t"), uU = gl.getUniformLocation(pr, "u"), uTrail = gl.getUniformLocation(pr, "trail");
     const wake = "wake" in canvas.dataset && !still, pts = [], buf = new Float32Array(128);
+    const sc = wake ? 0.8 : SCALE; // the wake has fine detail, so its canvas renders sharper
     let unit = 1;
     gl.uniform1f(gl.getUniformLocation(pr, "seed"), Number(canvas.dataset.seed || i * 3.7));
     canvas.classList.add("on");
@@ -65,15 +66,15 @@ void main(){
     let visible = false, raf = 0;
     const t0 = performance.now() - (Number(canvas.dataset.start) || 12) * 1000;
     function size() {
-      const w = Math.max(2, Math.round(canvas.clientWidth * SCALE)), h = Math.max(2, Math.round(canvas.clientHeight * SCALE));
+      const w = Math.max(2, Math.round(canvas.clientWidth * sc)), h = Math.max(2, Math.round(canvas.clientHeight * sc));
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
       gl.uniform2f(uR, w, h);
-      unit = Math.min(h, Math.round(innerHeight * SCALE)); gl.uniform1f(uU, unit); // pattern scale follows the screen, not the canvas
+      unit = Math.min(h, Math.round(innerHeight * sc)); gl.uniform1f(uU, unit); // pattern scale follows the screen, not the canvas
     }
     if (wake) addEventListener("pointermove", (e) => {
       const b = canvas.getBoundingClientRect();
       if (e.clientY < b.top || e.clientY > b.bottom) return;
-      const x = (e.clientX - b.left) * SCALE, y = (b.bottom - e.clientY) * SCALE, now = performance.now(), last = pts[pts.length - 1];
+      const x = (e.clientX - b.left) * sc, y = (b.bottom - e.clientY) * sc, now = performance.now(), last = pts[pts.length - 1];
       const dist = last ? Math.hypot(x - last.x, y - last.y) : 99;
       if (dist < 6) return;
       const speed = last ? dist / Math.max(16, now - last.t) : 0.5;
