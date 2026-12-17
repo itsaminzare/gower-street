@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Copyright (c) 2026 Mohammadamin Zare, University College London. All rights reserved. See LICENSE. -->
-<!-- Gower Street brand film (LinkedIn, 4:5). Every frame is a pure function of time: window.render(t).
-     Rendered frame by frame by render-film.mjs. Abstract graphics only, no product UI. -->
+<!-- Gower Street promo film for My ISA (LinkedIn, 4:5), timed to a voiceover. Every frame is a pure function of time: window.render(t).
+     Rendered frame by frame by render-film.mjs; the voiceover (Microsoft neural voice en-GB-SoniaNeural via edge-tts) is laid on with ffmpeg at the VO times. Abstract graphics only. -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -12,88 +12,105 @@
   #bg { position: absolute; inset: 0; width: 1080px; height: 1350px; }
   #shade { position: absolute; inset: 0; }
   .layer { position: absolute; inset: 0; }
-  .t { position: absolute; left: 90px; right: 90px; font-weight: 800; letter-spacing: -.045em; line-height: 1.02; will-change: transform, opacity, filter;
+  .t { position: absolute; left: 90px; right: 90px; font-weight: 800; letter-spacing: -.045em; line-height: 1.04; will-change: transform, opacity, filter;
     text-shadow: 0 4px 40px rgba(2, 22, 14, .55); }
-  .t em { font-style: normal; color: #86efac; text-shadow: 0 0 40px rgba(74, 222, 128, .55), 0 4px 40px rgba(2, 22, 14, .5); }
-  .s { position: absolute; left: 90px; right: 90px; font-weight: 500; font-size: 34px; line-height: 1.35; color: rgba(236, 253, 245, .86); letter-spacing: -.01em; }
-  .k { font: 700 26px Inter; letter-spacing: -.02em; color: #86efac; }
-  svg { position: absolute; inset: 0; overflow: visible; }
-  .chip { position: absolute; display: flex; align-items: center; gap: 18px; padding: 22px 30px; border-radius: 26px; font: 700 40px Inter; letter-spacing: -.03em;
-    background: rgba(255, 255, 255, .08); border: 1.5px solid rgba(134, 239, 172, .28); backdrop-filter: blur(14px); }
-  .chip i { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 800 22px Inter; font-style: normal; background: rgba(134, 239, 172, .18); color: #86efac; }
+  .t em { font-style: normal; color: #86efac; text-shadow: 0 0 40px rgba(74, 222, 128, .45), 0 4px 40px rgba(2, 22, 14, .5); }
+  .s { position: absolute; left: 90px; right: 90px; font-weight: 500; font-size: 34px; line-height: 1.4; color: rgba(236, 253, 245, .86); letter-spacing: -.01em; }
+  .k { font: 700 28px Inter; letter-spacing: -.02em; color: #86efac; }
+  .glass { background: rgba(4, 30, 20, .55); border: 1.5px solid rgba(134, 239, 172, .22); border-radius: 26px; backdrop-filter: blur(16px); }
+  /* scene C: headlines */
+  .hl { position: absolute; left: 90px; right: 90px; height: 104px; padding: 0 32px; display: flex; align-items: center; gap: 22px; font: 600 33px Inter; letter-spacing: -.02em; }
+  .hl i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: rgba(236, 253, 245, .4); }
+  .hl.on { border-color: rgba(134, 239, 172, .75); }
+  .hl.on i { background: #86efac; box-shadow: 0 0 18px rgba(134, 239, 172, .9); }
+  /* scene D: the ISA card */
+  #isa { position: absolute; left: 90px; right: 90px; top: 470px; padding: 44px 46px 40px; }
+  #isa .hd { display: flex; justify-content: space-between; align-items: baseline; font: 600 26px Inter; color: rgba(236, 253, 245, .7); margin-bottom: 26px; }
+  .row { display: grid; grid-template-columns: 1fr 260px 150px; align-items: center; gap: 22px; height: 86px; border-top: 1px solid rgba(134, 239, 172, .14); font: 600 32px Inter; letter-spacing: -.02em; }
+  .row small { display: block; font: 500 22px Inter; color: rgba(236, 253, 245, .55); letter-spacing: 0; margin-top: 2px; }
+  .bar { height: 14px; border-radius: 7px; background: rgba(236, 253, 245, .08); position: relative; overflow: hidden; }
+  .bar b { position: absolute; top: 0; bottom: 0; right: 0; border-radius: 7px; background: #fca5a5; }
+  .bar.up b { left: 0; right: auto; background: #86efac; }
+  .amt { text-align: right; font-variant-numeric: tabular-nums; }
+  .tot { display: flex; justify-content: space-between; align-items: baseline; border-top: 1.5px solid rgba(134, 239, 172, .35); padding-top: 26px; margin-top: 8px; font: 700 34px Inter; letter-spacing: -.02em; }
+  .tot b { font: 800 64px Inter; letter-spacing: -.04em; color: #fecaca; font-variant-numeric: tabular-nums; }
+  /* scene E: the three steps */
+  .chip { position: absolute; left: 90px; right: 90px; display: flex; align-items: center; gap: 28px; padding: 34px 38px; font: 700 46px/1.15 Inter; letter-spacing: -.03em; }
+  .chip i { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font: 800 28px Inter; font-style: normal; background: rgba(134, 239, 172, .18); color: #86efac; }
+  .chip small { display: block; font: 500 27px/1.35 Inter; color: rgba(236, 253, 245, .7); letter-spacing: -.01em; margin-top: 8px; }
   .wm { font-weight: 700; letter-spacing: -.055em; }
+  /* burned-in subtitles, for feeds that autoplay muted */
+  #sub { position: absolute; left: 70px; right: 70px; bottom: 92px; display: flex; justify-content: center; }
+  #sub span { display: inline-block; max-width: 900px; text-align: center; padding: 14px 26px; border-radius: 16px; background: rgba(2, 16, 10, .72);
+    font: 600 34px/1.35 Inter; letter-spacing: -.01em; color: #fff; }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <radialGradient id="land" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#0c3b2a" /><stop offset="1" stop-color="#061f16" /></radialGradient>
-      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-      <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
-    </defs>
-</svg>
 <canvas id="bg" width="540" height="675"></canvas>
 <div id="shade"></div>
 
-<!-- Scene A: the hook -->
+<!-- A · the world's news -->
 <div class="layer" id="A">
-  <div class="t" id="a1" style="top: 430px; font-size: 104px;">A fifth of the<br>world's oil</div>
-  <div class="t" id="a2" style="top: 660px; font-size: 104px;">passes through<br><em>one strait.</em></div>
+  <div class="k" id="a0" style="position:absolute; left:90px; top: 330px;">This week, somewhere in the world</div>
+  <div class="t" id="a1" style="top: 410px; font-size: 128px;">Wars.</div>
+  <div class="t" id="a2" style="top: 560px; font-size: 128px;">Tariffs.</div>
+  <div class="t" id="a3" style="top: 710px; font-size: 128px;">Sanctions.</div>
+  <div class="t" id="a4" style="top: 860px; font-size: 128px;"><em>Elections.</em></div>
 </div>
 
-<!-- Scene B: the strait, ships flowing through, an incident -->
+<!-- B · the question -->
 <div class="layer" id="B">
-  <svg viewBox="0 0 1080 1350" id="bsvg">
-
-    <g id="bgroup">
-      <!-- two coasts leaving a narrow channel -->
-      <path d="M-60 120 C 180 160 330 300 420 470 C 470 560 520 610 600 640 C 700 676 760 640 860 560 C 960 480 1060 470 1160 500 L 1160 -60 L -60 -60 Z" fill="url(#land)" stroke="rgba(134,239,172,.55)" stroke-width="2.5" />
-      <path d="M-60 1060 C 120 990 260 900 380 820 C 470 760 520 735 600 740 C 690 746 760 800 840 880 C 930 970 1030 1010 1160 1000 L 1160 1420 L -60 1420 Z" fill="url(#land)" stroke="rgba(134,239,172,.55)" stroke-width="2.5" />
-      <path id="lane" d="M -80 640 C 200 620 380 690 560 690 C 740 690 900 660 1160 700" fill="none" stroke="rgba(134,239,172,.35)" stroke-width="2" stroke-dasharray="4 14" stroke-linecap="round" />
-      <g id="ships"></g>
-      <g id="hit"><circle id="ring1" fill="none" stroke="#f87171" stroke-width="4" /><circle id="ring2" fill="none" stroke="#f87171" stroke-width="3" /></g>
-    </g>
-  </svg>
-  <div class="k" id="blabel" style="position:absolute; left: 90px; top: 360px;">Strait of Hormuz</div>
-  <div class="t" id="b1" style="top: 940px; font-size: 76px;">When a tanker is hit,</div>
-  <div class="t" id="b2" style="top: 1030px; font-size: 76px;"><em>prices move in minutes.</em></div>
+  <div class="t" id="b1" style="top: 400px; font-size: 92px;">Every day, the world<br>makes headlines.</div>
+  <div class="t" id="b2" style="top: 700px; font-size: 92px;">What do they mean<br>for <em>your ISA?</em></div>
 </div>
 
-<!-- Scene C: a price line spiking -->
+<!-- C · hundreds of headlines, filtered -->
 <div class="layer" id="C">
-  <svg viewBox="0 0 1080 1350"><path id="price" fill="none" stroke="#86efac" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)" /><circle id="pdot" r="11" fill="#fff" filter="url(#glow)" /></svg>
-  <div class="t" id="c1" style="top: 300px; font-size: 84px;">Traders have minutes<br>to decide what it <em>means.</em></div>
+  <div class="t" id="c1" style="top: 150px; font-size: 70px;">Hundreds of headlines,<br>every hour.</div>
+  <div class="t" id="c2" style="top: 150px; font-size: 70px;">Only what could<br><em>move your money.</em></div>
+  <div id="feed"></div>
 </div>
 
-<!-- Scene D: what we built -->
+<!-- D · priced in pounds -->
 <div class="layer" id="D">
-  <div class="t" id="d0" style="top: 230px; font-size: 92px;">So we built<br>a terminal <em>for it.</em></div>
-  <div class="t" id="d1" style="top: 600px; font-size: 64px;">Every tanker,<br><em>tracked live.</em></div>
-  <div class="t" id="d2" style="top: 600px; font-size: 64px;">Every incident,<br><em>flagged as it happens.</em></div>
-  <div class="t" id="d3" style="top: 560px; font-size: 64px;">An AI desk <em>with guardrails.</em></div>
-  <svg viewBox="0 0 1080 1350" id="dsvg"><g id="lanes"></g><g id="pulses"></g></svg>
-  <div class="chip" id="ch1" style="left: 90px; top: 760px;"><i>1</i>Claude proposes</div>
-  <div class="chip" id="ch2" style="left: 90px; top: 890px;"><i>2</i>Code checks every limit</div>
-  <div class="chip" id="ch3" style="left: 90px; top: 1020px;"><i>3</i>A human approves</div>
-</div>
-
-<!-- Scene E: the evidence -->
-<div class="layer" id="E">
-  <div class="t" id="e0" style="top: 380px; font-size: 300px; letter-spacing: -.07em;"><em id="count">0</em></div>
-  <div class="t" id="e1" style="top: 720px; font-size: 76px;">real crises tested.</div>
-  <div class="s" id="e2" style="top: 830px;">Out of sample. After costs.<br>Including where it failed.</div>
-</div>
-
-<!-- Scene F: the brand -->
-<div class="layer" id="F">
-  <div class="wm" id="f0" style="position:absolute; left:0; right:0; top: 520px; text-align:center; font-size: 150px; text-shadow: 0 0 60px rgba(74,222,128,.45), 0 6px 40px rgba(2,22,14,.5);">gowerstreet</div>
-  <div class="s" id="f1" style="top: 720px; text-align:center; font-size: 36px;">Real-time risk intelligence<br>for the world's oil chokepoints.</div>
-  <div id="f2" style="position:absolute; left:0; right:0; top: 1010px; text-align:center;">
-    <div class="k" style="font-size: 30px;">Live now</div>
-    <div style="font: 600 34px Inter; letter-spacing: -.02em; margin-top: 10px;">gowerstreet.co.uk</div>
-    <div style="font: 500 24px Inter; color: rgba(236,253,245,.62); margin-top: 26px;">Built at University College London</div>
+  <div class="t" id="d1" style="top: 170px; font-size: 76px;">Priced in pounds,<br>for <em>what you own.</em></div>
+  <div id="isa" class="glass">
+    <div class="hd"><span>Example ISA · if this event escalates</span><span>£42,000</span></div>
+    <div class="row" id="r0"><div>S&amp;P 500 tracker<small>£15,000</small></div><div class="bar"><b></b></div><div class="amt">−£140</div></div>
+    <div class="row" id="r1"><div>easyJet<small>£3,000</small></div><div class="bar"><b></b></div><div class="amt">−£95</div></div>
+    <div class="row" id="r2"><div>FTSE 100 tracker<small>£12,000</small></div><div class="bar"><b></b></div><div class="amt">−£60</div></div>
+    <div class="row" id="r3"><div>Shell<small>£4,000</small></div><div class="bar up"><b></b></div><div class="amt">+£45</div></div>
+    <div class="tot"><span>Your ISA could move</span><b id="tot">−£0</b></div>
   </div>
 </div>
+
+<!-- E · AI, code, you -->
+<div class="layer" id="E">
+  <div class="t" id="e0" style="top: 200px; font-size: 76px;">Who does <em>what.</em></div>
+  <div class="chip glass" id="e1" style="top: 430px;"><i>1</i><div>AI judges<small>how far markets could move if an event gets worse</small></div></div>
+  <div class="chip glass" id="e2" style="top: 660px;"><i>2</i><div>Code does the maths<small>from five years of real prices, with its working shown</small></div></div>
+  <div class="chip glass" id="e3" style="top: 890px;"><i>3</i><div>You decide<small>we show the exposure and the evidence, never a tip</small></div></div>
+</div>
+
+<!-- F · what we never do -->
+<div class="layer" id="F">
+  <div class="t" id="f1" style="top: 420px; font-size: 96px;">No broker login.</div>
+  <div class="t" id="f2" style="top: 560px; font-size: 96px;">No buy or sell tips.</div>
+  <div class="t" id="f3" style="top: 760px; font-size: 76px;">Just your exposure,<br>and <em>the evidence.</em></div>
+</div>
+
+<!-- G · the brand -->
+<div class="layer" id="G">
+  <div class="wm" id="g0" style="position:absolute; left:0; right:0; top: 470px; text-align:center; font-size: 150px; text-shadow: 0 0 60px rgba(74,222,128,.4), 0 6px 40px rgba(2,22,14,.5);">gowerstreet</div>
+  <div class="s" id="g1" style="top: 680px; text-align:center; font-size: 40px;">See what this week means<br>for your ISA.</div>
+  <div id="g2" style="position:absolute; left:0; right:0; top: 960px; text-align:center;">
+    <div style="font: 700 44px Inter; letter-spacing: -.025em;">gowerstreet.co.uk</div>
+    <div class="k" style="font-size: 30px; margin-top: 16px;">Free · no sign-up needed</div>
+    <div style="font: 500 24px Inter; color: rgba(236,253,245,.6); margin-top: 40px;">Built at University College London · information, not financial advice</div>
+  </div>
+</div>
+
+<div id="sub"><span></span></div>
 
 <script>
 // ---------------------------------------------------------------- background: the site's liquid shader, driven by t
@@ -132,92 +149,107 @@ function kin(el, t, tin, tout, dur = 0.7) {
 }
 const show = (id, t, a, b) => { $(id).style.display = t >= a - 0.05 && t <= b + 0.05 ? "" : "none"; };
 
-// Scene B: ships along the lane
-const lane = $("lane"), L = lane.getTotalLength(), shipsG = $("ships");
-const SHIPS = Array.from({ length: 9 }, (_, i) => ({ off: i / 9, tanker: i % 3 !== 1, hit: i === 4 }));
-for (const s of SHIPS) { s.el = document.createElementNS("http://www.w3.org/2000/svg", "g"); s.el.innerHTML = `<circle r="${s.tanker ? 22 : 0}" fill="#f59e0b" fill-opacity=".18" /><path d="M0,-14 C4.6,-9 8,2 8,10 L0,6.3 L-8,10 C-8,2 -4.6,-9 0,-14Z" fill="${s.tanker ? "#f59e0b" : "#e2e8f0"}" stroke="#fff" stroke-width="2" />`; s.el.setAttribute("filter", "url(#glow)"); shipsG.append(s.el); }
-function placeShips(t) {
-  for (const s of SHIPS) {
-    const d = ((s.off + t * 0.045) % 1) * L, p = lane.getPointAtLength(d), q = lane.getPointAtLength(Math.min(L, d + 2));
-    const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 90;
-    s.el.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
-    if (s.hit) s.pos = p;
-  }
-}
-// Scene C: a deterministic price path with a spike, then a slow fade
-const PTS = (() => { let v = 0, seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5; const a = [];
-  for (let i = 0; i <= 120; i++) { v += rnd() * 9; if (i === 62) v -= 190; if (i > 62 && i < 70) v -= 12; if (i >= 70) v += 2.2; a.push([60 + i * 8, 980 + v]); } return a; })();
-$("price").setAttribute("d", "M" + PTS.map((p) => p.map((n) => n.toFixed(1)).join(" ")).join(" L"));
-const PL = $("price").getTotalLength();
-// Scene D: lanes with moving dots, and pulse rings
-const lanesG = $("lanes"), pulsesG = $("pulses");
-const LANES = [[180, 900], [250, 1000], [320, 1100]].map(([y, y2], i) => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", `M -40 ${y + 760} C 300 ${y + 700} 700 ${y2 + 40} 1120 ${y2 - 60}`); p.setAttribute("fill", "none"); p.setAttribute("stroke", "rgba(134,239,172,.25)"); p.setAttribute("stroke-width", "2"); p.setAttribute("stroke-dasharray", "4 12"); lanesG.append(p); return p; });
-const DOTS = []; LANES.forEach((p, li) => { for (let k = 0; k < 4; k++) { const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("r", li === 1 ? 9 : 7); c.setAttribute("fill", li === 1 ? "#f59e0b" : "#e2e8f0"); c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", "2"); c.setAttribute("filter", "url(#glow)"); lanesG.append(c); DOTS.push({ c, p, off: k / 4 + li * 0.13 }); } });
-const PULSES = [[300, 1000], [700, 1110], [860, 930]].map(([x, y]) => { const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.innerHTML = `<circle r="10" fill="#f87171" /><circle class="p1" fill="none" stroke="#f87171" stroke-width="3" /><circle class="p2" fill="none" stroke="#f87171" stroke-width="2" />`; g.setAttribute("transform", `translate(${x} ${y})`); g.setAttribute("filter", "url(#glow)"); pulsesG.append(g); return g; });
+// ---------------------------------------------------------------- the voiceover timeline (seconds): each line's start, and phrase starts inside it
+// Each line is laid on at its time; phrase offsets come from the recorded voice.
+const VO = window.VO = [
+  { at: 0.6, ph: [0, 1.036, 2.224, 3.497], dur: 4.28 },   // Wars. Tariffs. Sanctions. Elections.
+  { at: 5.5, ph: [0, 1.123, 3.273], dur: 5.19 },           // Every day, the world makes headlines. But what do they mean for your ISA?
+  { at: 11.4, ph: [0, 3.756], dur: 7.51 },                 // Gower Street reads hundreds of credited headlines every hour, and keeps only the events that could move UK investors' money.
+  { at: 19.6, ph: [0], dur: 4.6 },                         // Then it prices each one in pounds, for the funds and shares you actually own.
+  { at: 25.0, ph: [0, 2.991, 6.834], dur: 8.64 },          // AI judges ... Code does the maths ... And the decision stays with you.
+  { at: 34.4, ph: [0, 1.717, 3.726, 5.166], dur: 6.62 },   // No broker login. No buy or sell tips. Just your exposure, and the evidence behind it.
+  { at: 41.8, ph: [0, 1.315, 4.176], dur: 7.25 },          // Gower Street. See what this week means for your ISA. Free, at gowerstreet.co.uk.
+];
+const P = (l, k) => VO[l].at + VO[l].ph[k], END = (l) => VO[l].at + VO[l].dur;
+window.DURATION = 52;
+// Subtitles: [line, phrase it starts at, text]; each shows until the next one starts or its line ends
+const SUBS = [
+  [0, 0, "Wars. Tariffs. Sanctions. Elections."],
+  [1, 0, "Every day, the world makes headlines."], [1, 2, "But what do they mean for your ISA?"],
+  [2, 0, "Gower Street reads hundreds of credited headlines every hour,"], [2, 1, "and keeps only the events that could move UK investors' money."],
+  [3, 0, "Then it prices each one in pounds, for the funds and shares you actually own."],
+  [4, 0, "AI judges how far markets could move."], [4, 1, "Code does the maths, from five years of real prices."], [4, 2, "And the decision stays with you."],
+  [5, 0, "No broker login. No buy or sell tips."], [5, 2, "Just your exposure, and the evidence behind it."],
+  [6, 0, "Gower Street."], [6, 1, "See what this week means for your ISA."], [6, 2, "Free, at gowerstreet.co.uk"],
+].map(([l, k, text], i, a) => ({ text, a: P(l, k) - 0.08, b: a[i + 1] && a[i + 1][0] === l ? P(l, a[i + 1][1]) - 0.08 : END(l) + 0.35 }));
 
-// ---------------------------------------------------------------- the timeline
-window.DURATION = 30;
+// Scene C: a feed of generic headlines; the ones that matter for UK portfolios stay lit
+const HEAD = [
+  ["Tanker struck near the Strait of Hormuz", 1], ["Celebrity wedding draws record crowds", 0], ["New US tariffs on European goods", 1],
+  ["Premier League transfer window opens", 0], ["Bank of England holds interest rates", 1], ["Heatwave warning for the weekend", 0],
+  ["Sanctions widened on Russian oil", 1], ["Smartphone launch sells out", 0], ["Snap election called in Japan", 1], ["Royal visit to Scotland", 0],
+];
+const feed = $("feed");
+const HL = HEAD.map(([txt, on], i) => { const d = document.createElement("div"); d.className = "hl glass" + (on ? " on" : ""); d.innerHTML = `<i></i><span>${txt}</span>`; feed.append(d); return { d, on, i }; });
+
+// ---------------------------------------------------------------- render
 window.render = (t) => {
-  // background brightness: calm under text, brighter on the brand reveal
-  const glow = 0.62 + 0.38 * outE(seg(t, 24.6, 26.2)) + 0.12 * Math.sin(t * 0.6) * 0;
+  const glow = 0.62 + 0.2 * outE(seg(t, P(6, 0) - 0.4, P(6, 0) + 1.2));
   gl.uniform1f(uT, 20 + t); gl.uniform1f(uG, glow); gl.drawArrays(gl.TRIANGLES, 0, 3);
-  const fadeIn = outE(seg(t, 0, 0.8)), fadeOut = 1 - seg(t, 29.2, 30);
-  $("shade").style.background = `radial-gradient(ellipse 85% 70% at 50% 48%, rgba(2,22,14,${(0.55 - 0.3 * seg(t, 24.6, 26)).toFixed(3)}), rgba(2,22,14,.15) 75%), rgba(2,22,14,${(1 - fadeIn * fadeOut).toFixed(3)})`;
+  const fadeIn = outE(seg(t, 0, 0.8)), fadeOut = 1 - seg(t, 51.0, 52);
+  const dim = 0.55 - 0.12 * seg(t, P(6, 0) - 0.4, P(6, 0) + 0.8);
+  $("shade").style.background = `radial-gradient(ellipse 85% 70% at 50% 48%, rgba(2,22,14,${dim.toFixed(3)}), rgba(2,22,14,.15) 75%), rgba(2,22,14,${(1 - fadeIn * fadeOut).toFixed(3)})`;
 
-  // A · 0–4.2
-  show("A", t, 0, 4.2); kin($("a1"), t, 0.5, 4.1); kin($("a2"), t, 1.5, 4.1);
+  // subtitles
+  const sub = SUBS.find((x) => t >= x.a && t < x.b), sp = $("sub").firstElementChild;
+  if (sub) { if (sp.textContent !== sub.text) sp.textContent = sub.text; sp.style.opacity = Math.min(1, (t - sub.a) / 0.15, (sub.b - t) / 0.15).toFixed(3); } else sp.style.opacity = 0;
 
-  // B · 4.0–9.2
-  show("B", t, 4, 9.2);
-  if (t > 3.9 && t < 9.3) {
-    const bi = outE(seg(t, 4.0, 5.0)), bo = inOut(seg(t, 8.7, 9.2));
-    $("bgroup").style.opacity = (bi * (1 - bo)).toFixed(3);
-    $("bgroup").style.transform = `scale(${(1.08 - 0.08 * bi + 0.04 * bo).toFixed(4)})`; $("bgroup").style.transformOrigin = "540px 680px";
-    placeShips(t);
-    const hit = SHIPS.find((s) => s.hit), hp = seg(t, 6.0, 7.6);
-    hit.el.querySelector("path").setAttribute("fill", t > 6 ? "#f87171" : "#f59e0b");
-    for (const [id, k] of [["ring1", 0], ["ring2", 0.35]]) { const x = (seg(t, 6.0 + k, 7.6 + k)); const r = $(id); r.setAttribute("cx", hit.pos.x); r.setAttribute("cy", hit.pos.y); r.setAttribute("r", (14 + x * 120).toFixed(1)); r.setAttribute("opacity", (t > 6 + k ? (1 - x) : 0).toFixed(3)); }
-    kin($("blabel"), t, 4.6, 9.1); kin($("b1"), t, 5.8, 9.1); kin($("b2"), t, 6.9, 9.1);
+  // A · words land as they are spoken
+  const aEnd = VO[1].at - 0.2; show("A", t, 0, aEnd);
+  kin($("a0"), t, 0.3, aEnd); ["a1", "a2", "a3", "a4"].forEach((id, k) => kin($(id), t, P(0, k) - 0.12, aEnd, 0.5));
+
+  // B · the question
+  const bEnd = VO[2].at - 0.15; show("B", t, VO[1].at - 0.3, bEnd);
+  kin($("b1"), t, P(1, 0) - 0.15, bEnd); kin($("b2"), t, P(1, 2) - 0.15, bEnd);
+
+  // C · the feed scrolls up; at the second phrase the noise fades and the rest stay lit
+  const cA = VO[2].at - 0.2, cEnd = VO[3].at - 0.2; show("C", t, cA, cEnd);
+  if (t > cA - 0.1 && t < cEnd + 0.1) {
+    kin($("c1"), t, P(2, 0) - 0.1, P(2, 1) - 0.1); kin($("c2"), t, P(2, 1) + 0.1, cEnd);
+    const filt = inOut(seg(t, P(2, 1) - 0.2, P(2, 1) + 0.9)), fin = outE(seg(t, cA, cA + 0.8)), fout = inOut(seg(t, cEnd - 0.5, cEnd));
+    const scroll = (t - cA) * 34;
+    let litRank = 0;
+    for (const h of HL) {
+      const yScroll = 430 + h.i * 120 - scroll;                      // everything drifting up
+      const r = h.on ? litRank++ : -1, yLit = 460 + r * 122;          // lit ones settle into a neat stack
+      const y = h.on ? yScroll + (yLit - yScroll) * filt : yScroll - filt * 30;
+      const base = clamp((y - 340) / 120) * clamp((1110 - y) / 140);  // fade at the edges of the frame
+      const a = h.on ? Math.max(base, filt) : base * (1 - filt) * 0.85;
+      h.d.style.top = y.toFixed(1) + "px";
+      h.d.style.opacity = (a * fin * (1 - fout)).toFixed(3);
+      h.d.style.filter = h.on ? "" : `blur(${(filt * 6).toFixed(1)}px)`;
+      h.d.style.background = h.on ? `rgba(${Math.round(4 + 10 * filt)},${Math.round(30 + 30 * filt)},${Math.round(20 + 18 * filt)},.6)` : "";
+    }
   }
 
-  // C · 9.0–13.2
-  show("C", t, 9, 13.2);
-  if (t > 8.9 && t < 13.3) {
-    const draw = inOut(seg(t, 9.2, 12.0)), co = inOut(seg(t, 12.7, 13.2));
-    const pth = $("price"); pth.style.strokeDasharray = PL; pth.style.strokeDashoffset = (PL * (1 - draw)).toFixed(1); pth.style.opacity = (1 - co).toFixed(3);
-    const pt = pth.getPointAtLength(PL * draw); $("pdot").setAttribute("cx", pt.x); $("pdot").setAttribute("cy", pt.y); $("pdot").style.opacity = (draw > 0 ? 1 - co : 0).toFixed(3);
-    kin($("c1"), t, 9.4, 13.1);
+  // D · the ISA card fills in, bars grow, the total counts
+  const dA = VO[3].at - 0.2, dEnd = VO[4].at - 0.25; show("D", t, dA, dEnd);
+  if (t > dA - 0.1 && t < dEnd + 0.1) {
+    kin($("d1"), t, P(3, 0) - 0.1, dEnd); kin($("isa"), t, P(3, 0) + 0.3, dEnd, 0.8);
+    const W = [0.9, 0.62, 0.4, 0.3];
+    ["r0", "r1", "r2", "r3"].forEach((id, k) => { const g = outE(seg(t, P(3, 0) + 1.0 + k * 0.35, P(3, 0) + 1.9 + k * 0.35)); $(id).querySelector(".bar b").style.width = (W[k] * g * 100).toFixed(1) + "%"; $(id).style.opacity = (0.35 + 0.65 * g).toFixed(3); });
+    const n = Math.round(250 * outE(seg(t, P(3, 0) + 1.6, P(3, 0) + 3.4))); $("tot").textContent = "−£" + n;
   }
 
-  // D · 13.0–21.2
-  show("D", t, 13, 21.2);
-  if (t > 12.9 && t < 21.3) {
-    kin($("d0"), t, 13.2, 21.1); kin($("d1"), t, 15.0, 17.2); kin($("d2"), t, 17.0, 19.2); kin($("d3"), t, 19.0, 21.1);
-    const lo = outE(seg(t, 15.0, 15.8)) * (1 - inOut(seg(t, 16.7, 17.2)));
-    lanesG.style.opacity = lo.toFixed(3);
-    for (const d of DOTS) { const L2 = d.p.getTotalLength(), q = d.p.getPointAtLength(((d.off + t * 0.08) % 1) * L2); d.c.setAttribute("cx", q.x.toFixed(1)); d.c.setAttribute("cy", q.y.toFixed(1)); }
-    const po = outE(seg(t, 17.0, 17.6)) * (1 - inOut(seg(t, 18.7, 19.2)));
-    pulsesG.style.opacity = po.toFixed(3);
-    PULSES.forEach((g, i) => { const ph = ((t - 17 + i * 0.4) % 1.3) / 1.3; for (const [cls, k] of [["p1", 0], ["p2", 0.5]]) { const x = (ph + k) % 1; const c = g.querySelector("." + cls); c.setAttribute("r", (10 + x * 70).toFixed(1)); c.setAttribute("opacity", (1 - x).toFixed(3)); } });
-    [["ch1", 19.5], ["ch2", 19.9], ["ch3", 20.3]].forEach(([id, a]) => kin($(id), t, a, 21.1, 0.5));
-    // the last chip lights up green when the human approves
-    const lit = seg(t, 20.5, 20.9); $("ch3").style.background = `rgba(134,239,172,${(0.08 + 0.22 * lit).toFixed(3)})`; $("ch3").style.boxShadow = `0 0 ${(40 * lit).toFixed(0)}px rgba(74,222,128,${(0.45 * lit).toFixed(2)})`;
+  // E · the three roles, each as it is spoken
+  const eA = VO[4].at - 0.2, eEnd = VO[5].at - 0.2; show("E", t, eA, eEnd);
+  if (t > eA - 0.1 && t < eEnd + 0.1) {
+    kin($("e0"), t, P(4, 0) - 0.2, eEnd); [0, 1, 2].forEach((k) => kin($("e" + (k + 1)), t, P(4, k) - 0.05, eEnd, 0.6));
+    const lit = seg(t, P(4, 2) + 0.2, P(4, 2) + 0.7); $("e3").style.background = `rgba(${Math.round(4 + 30 * lit)},${Math.round(30 + 60 * lit)},${Math.round(20 + 30 * lit)},.6)`;
+    $("e3").style.boxShadow = `0 0 ${(50 * lit).toFixed(0)}px rgba(74,222,128,${(0.4 * lit).toFixed(2)})`; $("e3").style.borderColor = `rgba(134,239,172,${(0.22 + 0.6 * lit).toFixed(2)})`;
   }
 
-  // E · 21.0–25.0
-  show("E", t, 21, 25);
-  if (t > 20.9 && t < 25.1) {
-    kin($("e0"), t, 21.1, 24.9); kin($("e1"), t, 21.6, 24.9); kin($("e2"), t, 22.3, 24.9);
-    $("count").textContent = String(Math.round(20 * outE(seg(t, 21.1, 22.6))));
-  }
+  // F · what we never do
+  const fA = VO[5].at - 0.2, fEnd = VO[6].at - 0.2; show("F", t, fA, fEnd);
+  if (t > fA - 0.1 && t < fEnd + 0.1) { kin($("f1"), t, P(5, 0) - 0.1, fEnd); kin($("f2"), t, P(5, 1) - 0.1, fEnd); kin($("f3"), t, P(5, 2) - 0.1, fEnd); }
 
-  // F · 24.8–30
-  show("F", t, 24.8, 30);
-  if (t > 24.7) {
-    const f = outE(seg(t, 25.0, 26.4));
-    $("f0").style.opacity = f.toFixed(3); $("f0").style.transform = `scale(${(0.92 + 0.08 * f).toFixed(4)})`; $("f0").style.filter = `blur(${((1 - f) * 18).toFixed(1)}px)`;
-    $("f0").style.letterSpacing = `${(-0.02 - 0.035 * f).toFixed(4)}em`;
-    kin($("f1"), t, 26.0, 31); kin($("f2"), t, 27.0, 31);
+  // G · the brand
+  const gA = VO[6].at - 0.25; show("G", t, gA, 52);
+  if (t > gA - 0.1) {
+    const f = outE(seg(t, P(6, 0) - 0.2, P(6, 0) + 1.2));
+    $("g0").style.opacity = f.toFixed(3); $("g0").style.transform = `scale(${(0.92 + 0.08 * f).toFixed(4)})`; $("g0").style.filter = `blur(${((1 - f) * 18).toFixed(1)}px)`;
+    $("g0").style.letterSpacing = `${(-0.02 - 0.035 * f).toFixed(4)}em`;
+    kin($("g1"), t, P(6, 1) - 0.1, 60); kin($("g2"), t, P(6, 2) - 0.1, 60);
   }
 };
 window.ready = document.fonts.ready.then(() => { window.render(0); return true; });

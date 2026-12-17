@@ -108,14 +108,40 @@ function emailSender(env) {
   return null;
 }
 const WHY = { signin: "to finish signing in", signup: "to confirm your email and create your account", reset: "to reset your password", change: "to confirm your new email address", delete: "to delete your account" };
-async function mailCode(to, code, purpose) {
-  const subject = `${code} is your Gower Street code`;
-  const text = `Your Gower Street code is ${code}\n\nEnter it ${WHY[purpose]}. It expires in 10 minutes.\n\nIf this wasn't you, you can ignore this email; nothing changes without the code.`;
-  const html = `<div style="font-family:Inter,Arial,sans-serif;color:#10241a;max-width:460px"><p style="font-size:15px">Your Gower Street code is</p>
-<p style="font-size:32px;font-weight:700;letter-spacing:6px;margin:8px 0 16px">${code}</p>
-<p style="font-size:14px;color:#3d5246">Enter it ${WHY[purpose]}. It expires in 10 minutes.</p>
-<p style="font-size:13px;color:#6b7f73">If this wasn't you, you can ignore this email; nothing changes without the code.</p></div>`;
-  await sendEmail.send(to, subject, text, html);
+const HEAD = { signin: "Here's your sign-in code", signup: "Welcome to Gower Street", reset: "Reset your password", change: "Confirm your new email", delete: "Confirm you want to delete your account" };
+const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// The code email: the site's dark green header and wordmark, a greeting by first name, the code large and easy to copy.
+// Table layout and inline styles, because that is what email clients reliably render.
+function codeEmail(code, purpose, name) {
+  const first = String(name || "").trim().split(/\s+/)[0] || "";
+  const hi = first ? `Hi ${first},` : "Hi there,";
+  const text = `${hi}\n\nYour Gower Street code is ${code}\n\nEnter it ${WHY[purpose]}. It expires in 10 minutes.\n\nIf this wasn't you, you can ignore this email. Nothing changes without the code.\n\nGower Street\nWorld events, priced for your ISA\nhttps://gowerstreet.co.uk`;
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${HEAD[purpose]}</title></head>
+<body style="margin:0;padding:0;background:#eef3ee;">
+<div style="display:none;max-height:0;overflow:hidden;">Your code is ${code}. It expires in 10 minutes.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef3ee;"><tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #dfe8e1;">
+<tr><td style="background:#05603f;background-image:linear-gradient(135deg,#04130d 0%,#05603f 70%,#0e9f6e 100%);padding:26px 32px;">
+<span style="font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:-1.2px;color:#ffffff;">gowerstreet</span></td></tr>
+<tr><td style="padding:34px 32px 8px;font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;color:#0c1a13;">
+<p style="margin:0 0 6px;font-size:15px;color:#3a4a41;">${escHtml(hi)}</p>
+<h1 style="margin:0 0 18px;font-size:24px;line-height:1.25;letter-spacing:-.5px;font-weight:700;color:#0c1a13;">${HEAD[purpose]}</h1>
+<p style="margin:0 0 22px;font-size:15px;line-height:1.55;color:#3a4a41;">Enter this code ${WHY[purpose]}. It expires in 10 minutes.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#e3f7ec;border:1px solid #b7e6cc;border-radius:14px;padding:16px 26px;">
+<span style="font-family:'SF Mono',Menlo,Consolas,monospace;font-size:34px;font-weight:700;letter-spacing:8px;color:#05603f;">${code}</span></td></tr></table>
+<p style="margin:26px 0 0;font-size:13px;line-height:1.55;color:#74827a;">If this wasn't you, you can ignore this email. Nothing changes without the code, and we will never ask you for it.</p>
+</td></tr>
+<tr><td style="padding:26px 32px 30px;font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #e6ece7;padding-top:18px;font-size:12px;line-height:1.6;color:#74827a;">
+<b style="color:#0c1a13;">Gower Street</b> · World events, priced for your ISA<br>
+<a href="https://gowerstreet.co.uk" style="color:#05603f;text-decoration:none;">gowerstreet.co.uk</a> · Built at University College London</td></tr></table>
+</td></tr></table>
+</td></tr></table></body></html>`;
+  return { subject: `${code} is your Gower Street code`, text, html };
+}
+async function mailCode(to, code, purpose, name) {
+  const m = codeEmail(code, purpose, name);
+  await sendEmail.send(to, m.subject, m.text, m.html);
 }
 
 // ---------------------------------------------------------------- codes and rate limits (in memory: a restart just means asking for a new code)
@@ -136,7 +162,7 @@ async function issueCode(purpose, email, userId, ip, data = {}) {
   if (limited(`code:${email}`, 5, 3600e3) || limited(`codeip:${ip}`, 15, 3600e3)) throw httpError(429, "Too many codes requested. Wait a few minutes and try again.");
   const code = String(crypto.randomInt(0, 1e6)).padStart(6, "0"), id = token();
   codes.set(id, { purpose, email, userId, codeHash: hmac(keys.code, `${id}:${code}`), expires: Date.now() + CODE_TTL, tries: 0, data });
-  await mailCode(email, code, purpose);
+  await mailCode(email, code, purpose, data.name);
   return id;
 }
 function takeCode(id, code, purpose) {
@@ -209,6 +235,7 @@ async function trusted(req, userId) {
 }
 
 // ---------------------------------------------------------------- setup
+export { codeEmail };
 export async function startAccounts(env) {
   dev = env.ACCOUNTS_DEV === "1";
   if (dev && env.RENDER) { dev = false; log("accounts", "ACCOUNTS_DEV is ignored on Render"); }
@@ -276,7 +303,7 @@ export async function handleAccounts(req, res, p, { json, readBody, clientIp }) 
       const ok = await checkPassword(String(body.password || ""), u?.data.pw); // runs even with no account, so timing doesn't tell
       if (!u || !ok) throw httpError(401, "That email and password don't match.");
       if (await trusted(req, u.id)) { await startSession(req, res, u.id, !!body.remember, false); json(res, 200, { ok: true }); return true; }
-      const challenge = await issueCode("signin", u.email, u.id, ip, { remember: !!body.remember });
+      const challenge = await issueCode("signin", u.email, u.id, ip, { remember: !!body.remember, name: u.data?.name });
       json(res, 200, { challenge, sentTo: mask(u.email) }); return true;
     }
     if (route === "POST /api/auth/login/verify") {
@@ -299,7 +326,7 @@ export async function handleAccounts(req, res, p, { json, readBody, clientIp }) 
       if (!validEmail(email)) throw httpError(400, "Enter a valid email address.");
       const u = await store.userByEmail(email);
       // Same answer whether or not there is an account, so this can't be used to find out who has one
-      const challenge = u ? await issueCode("reset", u.email, u.id, ip) : (limited(`code:${email}`, 5, 3600e3), token());
+      const challenge = u ? await issueCode("reset", u.email, u.id, ip, { name: u.data?.name }) : (limited(`code:${email}`, 5, 3600e3), token());
       json(res, 200, { challenge, sentTo: mask(email) }); return true;
     }
     if (route === "POST /api/auth/forgot/verify") {
@@ -346,7 +373,7 @@ export async function handleAccounts(req, res, p, { json, readBody, clientIp }) 
       if (email === u.email) throw httpError(400, "That's already your email.");
       if (!(await checkPassword(String(body.password || ""), u.data.pw))) throw httpError(401, "Your password isn't right.");
       if (await store.userByEmail(email)) throw httpError(409, "Another account already uses that email.");
-      const challenge = await issueCode("change", email, u.id, ip);
+      const challenge = await issueCode("change", email, u.id, ip, { name: u.data?.name });
       json(res, 200, { challenge, sentTo: mask(email) }); return true;
     }
     if (route === "POST /api/me/email/verify") {
