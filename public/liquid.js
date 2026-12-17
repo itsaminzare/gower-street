@@ -6,7 +6,7 @@
 (() => {
   const FRAG = `
 precision highp float;
-uniform vec2 r; uniform float t; uniform float seed; uniform float u; uniform vec4 trail[48];
+uniform vec2 r; uniform float t; uniform float seed; uniform float u; uniform vec4 trail[48]; uniform float n;
 vec2 hash(vec2 p){ p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3))); return -1.0 + 2.0 * fract(sin(p) * 43758.5453); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
   return mix(mix(dot(hash(i), f), dot(hash(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0)), u.x),
@@ -16,7 +16,8 @@ void main(){
   // Ship's wake: each recent pointer position pushes the liquid aside and sends out a ring
   vec2 m = gl_FragCoord.xy / u, disp = vec2(0.0); // trail: x, y, age (s), strength
   for (int i = 0; i < 48; i++) {
-    vec4 k = trail[i]; if (k.w <= 0.0) continue;
+    if (float(i) >= n) break; // only the live trail points; none at all on phones
+    vec4 k = trail[i];
     vec2 dv = m - k.xy; float d = length(dv) + 1e-4, a = k.z, fade = k.w * exp(-a * 0.85);
     float wd = 0.035 + a * 0.05, push = exp(-d * d / (wd * wd)); // the wake widens as it ages
     float rr = 0.015 + a * 0.09, rw = 0.012 + a * 0.02, ring = exp(-(d - rr) * (d - rr) / (rw * rw));
@@ -54,9 +55,10 @@ void main(){
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t"), uU = gl.getUniformLocation(pr, "u"), uTrail = gl.getUniformLocation(pr, "trail");
-    const wake = "wake" in canvas.dataset && !still, pts = [], buf = new Float32Array(192);
-    const sc = wake ? 0.8 : SCALE; // the wake has fine detail, so its canvas renders sharper
+    const uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t"), uU = gl.getUniformLocation(pr, "u"), uTrail = gl.getUniformLocation(pr, "trail"), uN = gl.getUniformLocation(pr, "n");
+    const fine = matchMedia("(pointer: fine)").matches; // a mouse: phones and tablets get no wake and a lighter render
+    const wake = "wake" in canvas.dataset && !still && fine, pts = [], buf = new Float32Array(192);
+    const sc = wake ? 0.8 : fine ? SCALE : 0.35; // the wake has fine detail, so its canvas renders sharper
     let unit = 1;
     gl.uniform1f(gl.getUniformLocation(pr, "seed"), Number(canvas.dataset.seed || i * 3.7));
     canvas.classList.add("on");
@@ -79,9 +81,9 @@ void main(){
       pts.push({ x, y, t: now, s: Math.min(1, Math.max(0.3, speed * 1.4)) }); if (pts.length > 48) pts.shift();
     }, { passive: true });
     function trail(now) {
-      buf.fill(0);
-      pts.forEach((q, i) => { const a = (now - q.t) / 1000; if (a < 5) buf.set([q.x / unit, q.y / unit, a, q.s], i * 4); });
-      gl.uniform4fv(uTrail, buf);
+      let k = 0;
+      for (const q of pts) { const a = (now - q.t) / 1000; if (a < 5) buf.set([q.x / unit, q.y / unit, a, q.s], 4 * k++); }
+      gl.uniform4fv(uTrail, buf); gl.uniform1f(uN, k);
     }
     function draw(now) {
       size(); if (wake) trail(now); gl.uniform1f(uT, (now - t0) / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3);
