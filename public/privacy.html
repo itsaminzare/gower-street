@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 Mohammadamin Zare, University College London. All rights reserved. See LICENSE. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy · Gower Street</title>
+  <meta name="description" content="What Gower Street stores about you, why, and how to delete it." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Gower Street" />
+  <meta property="og:title" content="Privacy · Gower Street" />
+  <meta property="og:description" content="What Gower Street stores about you, why, and how to delete it." />
+  <meta property="og:url" content="https://gower-street-terminal-sg.onrender.com/privacy" />
+  <meta property="og:image" content="https://gower-street-terminal-sg.onrender.com/img/og-gowerstreet.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="gowerstreet: real-time risk intelligence for the world's oil chokepoints" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://gower-street-terminal-sg.onrender.com/img/og-gowerstreet.png" />
+  <meta name="theme-color" content="#f4f6f1" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=g6" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=g6" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=g6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="/site.css" />
+</head>
+<body class="dark-hero">
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Gower Street home"><span class="wordmark" aria-label="Gower Street">gowerstreet</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/isa">My ISA</a>
+        <a href="/#how">How it works</a>
+        <a href="/about">About</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="/isa">Check my ISA <span class="arr">→</span></a>
+        <button class="nav-burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero dark">
+      <canvas class="liquid" aria-hidden="true" data-seed="52.6"></canvas>
+      <div class="wrap">
+        <span class="eyebrow">Privacy</span>
+        <h1>What we keep, and why.</h1>
+        <p class="lede">You can use My ISA without an account. If you make one, this is everything we store and what we do with it.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="wrap prose">
+        <h2>Without an account</h2>
+        <p>The holdings you type into My ISA are saved only in your own browser. They are never sent to us. Clearing your browser's site data deletes them.</p>
+
+        <h2>With an account</h2>
+        <p>We store:</p>
+        <ul>
+          <li><strong>Your email address</strong>, to sign you in and send your sign-in codes.</li>
+          <li><strong>Your name</strong>, if you give one, to greet you.</li>
+          <li><strong>Your password</strong>, only as a one-way scrypt hash: we cannot read it.</li>
+          <li><strong>Your holdings</strong> (which funds and shares, and roughly what each is worth), encrypted with AES-256 before they are stored, so they show up on every device you sign in on.</li>
+          <li><strong>Sign-in records</strong>: random tokens that keep you signed in, or remember a device you chose to trust, for up to 30 days.</li>
+        </ul>
+        <p>We do not store your broker logins, bank details, phone number or anything else. We don't use advertising or tracking cookies, and we never sell or share your data. The only cookies are the two that keep you signed in and remember a trusted device.</p>
+
+        <h2>Who handles it</h2>
+        <p>Gower Street is run by Mohammadamin Zare at University College London, who is responsible for your data. It is processed by the services that run the site: Render (hosting), Neon (the database) and our email provider, which sends your codes. We use your data only to run your account, which is the legal basis for keeping it.</p>
+
+        <h2>How long, and how to delete it</h2>
+        <p>We keep your account until you delete it. You can delete it at any time from <a href="/account">your account page</a>, which removes your details and saved holdings from our database straight away. You can also see and change everything we hold there.</p>
+        <p>For anything else, including a copy of your data, email <a href="mailto:mohammadamin.zare.25@ucl.ac.uk">mohammadamin.zare.25@ucl.ac.uk</a>. If you're unhappy with how we handle your data, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk</a>.</p>
+        <p class="muted small">Last updated 17 December 2026.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="cols">
+        <div><span class="wordmark" aria-label="Gower Street">gowerstreet</span><p class="tag">Risk intelligence for the world's oil chokepoints. Built at University College London.</p></div>
+        <div><h4>Product</h4><a href="/isa">My ISA</a><a href="/#how">How it works</a></div>
+        <div><h4>Company</h4><a href="/about">About</a><a href="/privacy">Privacy</a></div>
+        <div><h4>Code</h4><a href="https://github.com/itsaminzare/gower-street" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+      <div class="legal"><span>© 2026 Mohammadamin Zare · University College London</span><span>Delayed third-party data and AI analysis · paper trading only · not investment advice</span></div>
+    </div>
+  </footer>
+  <script src="/site.js"></script>
+  <script src="/liquid.js"></script>
+</body>
+</html>

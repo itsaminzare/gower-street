@@ -27,6 +27,15 @@ services:
         sync: false
       - key: NTFY_TOPIC
         sync: false
+      # Accounts for My ISA (sign-in stays hidden until all four are set)
+      - key: DATABASE_URL
+        sync: false
+      - key: AUTH_SECRET
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
       # Cheap AI + cost controls for a public site (change any time in the Render dashboard)
       - key: ANALYST_MODEL
         value: claude-haiku-5-5

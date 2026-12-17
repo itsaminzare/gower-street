@@ -31,6 +31,16 @@
     const u = $("#tour-url"); if (u) u.textContent = "gower-street-terminal-sg.onrender.com" + (b.dataset.img.includes("isa") ? "/isa" : "/app");
   }));
 
+  // Account link in the menu, only once accounts are switched on
+  fetch("/api/auth/config", { credentials: "same-origin" }).then((r) => r.json()).then((c) => {
+    const links = $(".nav-links"); if (!c.enabled || !links) return;
+    const a = document.createElement("a");
+    a.href = "/account"; a.textContent = c.signedIn ? "Account" : "Sign in";
+    if (location.pathname === "/account") a.classList.add("on");
+    a.addEventListener("click", () => nav.classList.remove("open"));
+    links.append(a);
+  }).catch(() => {});
+
   // Live: this week's world events from the ISA scan (homepage only)
   const strip = $("#live-strip");
   if (!strip) return;

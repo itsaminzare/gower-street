@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Mohammadamin Zare, University College London. All rights reserved. See LICENSE.
-// The ISA page. Holdings live in localStorage only. Each world event carries Claude's escalation scenario
+// The ISA page. Holdings live in localStorage, and also in the person's account when they are signed in. Each world event carries Claude's escalation scenario
 // (how far each market factor would move); this file turns it into pounds using each holding's measured
 // sensitivities: move% = Σ beta[factor] × scenario[factor] + any sector-specific effect.
 (() => {
@@ -11,7 +11,43 @@
   let U = null, EV = null, holdings = [];
 
   const load = () => { try { holdings = JSON.parse(localStorage.getItem(KEY) || "null"); } catch { holdings = null; } };
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(holdings)); } catch { /* private mode: keep in memory */ } };
+  let signedIn = false, pushTimer = 0;
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(holdings)); } catch { /* private mode: keep in memory */ }
+    if (signedIn) { clearTimeout(pushTimer); pushTimer = setTimeout(push, 800); } // typing a value saves once, after a pause
+  };
+  async function push() {
+    try {
+      const r = await fetch("/api/me/holdings", { method: "PUT", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ holdings }) });
+      if (r.status === 401) { signedIn = false; note("out"); return; }
+      note(r.ok ? "saved" : "error");
+    } catch { note("error"); }
+  }
+  function note(state) {
+    const el = $("#save-note"); if (!el) return;
+    const base = "Add what you hold and roughly how much it is worth today. ";
+    el.innerHTML = base + ({
+      saved: "Saved to your account, so it's on every device you sign in on.",
+      error: "Couldn't save to your account just now; it's still saved in this browser and will save again on your next change.",
+      out: 'Saved in this browser only. <a href="/account?next=isa">Sign in</a> to keep it on every device.',
+      local: 'Saved in this browser only: nothing you type here is sent to us. <a href="/account?next=isa&new=1">Create a free account</a> to keep it on every device.',
+    })[state];
+  }
+  // Signed in: the account's saved ISA wins; if the account has none yet, what's in this browser is saved to it
+  async function syncAccount() {
+    try {
+      const c = await (await fetch("/api/auth/config", { credentials: "same-origin" })).json();
+      if (!c.enabled) return;
+      if (!c.signedIn) return note("local");
+      const me = await (await fetch("/api/me", { credentials: "same-origin" })).json();
+      signedIn = true;
+      if (Array.isArray(me.holdings)) {
+        holdings = me.holdings.filter(([s]) => bySym(s));
+        try { localStorage.setItem(KEY, JSON.stringify(holdings)); } catch { /* private mode */ }
+        renderRows(); renderStress(); renderEvents(); note("saved");
+      } else push();
+    } catch { /* offline or accounts down: the browser copy still works */ }
+  }
   const bySym = (s) => U.holdings.find((h) => h.sym === s);
 
   // ---- maths: what a scenario does to one holding and to the whole ISA
@@ -137,6 +173,7 @@
     if (!Array.isArray(holdings)) { holdings = U.sample.map((x) => [...x]); }
     holdings = holdings.filter(([s]) => bySym(s));
     renderRows(); renderStress(); renderEvents();
+    syncAccount();
     $("#method").textContent = `How the pounds are worked out: each holding's sensitivity to world shares, oil, gold, the pound and UK gilts is measured from weekly prices over five years (${U.method?.replace(/^Weekly log returns over 5 years, /, "") ?? ""}; measured ${U.betasGenerated ? new Date(U.betasGenerated).toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : ""}). Claude's scenario for an event sets how far each of those would move; a few events add a sector-specific effect. These are estimates from past behaviour, not predictions: real moves can be larger, smaller or opposite. Information only, not financial advice.`;
     getEvents(); setInterval(getEvents, 5 * 60_000);
   }

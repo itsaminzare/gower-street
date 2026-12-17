@@ -24,6 +24,7 @@ const nt = await import("./src/notify.js");
 const an = await import("./src/analyst.js");
 const dk = await import("./src/desk.js");
 const isa = await import("./src/isa.js");
+const acct = await import("./src/accounts.js");
 
 const env = process.env;
 const PORT = Number(env.PORT) || 8787;
@@ -42,6 +43,7 @@ nt.startNotify(env);
 an.startAnalyst(env);
 dk.startDesk(env);
 isa.startIsa(env);
+await acct.startAccounts(env);
 
 const STARTED = new Date().toISOString(); // ship positions are kept in memory, so they refill after a restart
 function status() {
@@ -80,7 +82,7 @@ setInterval(() => broadcast("status", status()), 10_000);
 
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json", ".pdf": "application/pdf", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".ico": "image/x-icon" };
 // Website pages and the app, served from public/
-const PAGES = { "/": "index.html", "/isa": "isa.html", "/app": "app.html", "/research": "research.html", "/about": "about.html" };
+const PAGES = { "/": "index.html", "/isa": "isa.html", "/app": "app.html", "/research": "research.html", "/about": "about.html", "/account": "account.html", "/privacy": "privacy.html" };
 const json = (res, code, obj) => { res.writeHead(code, { "Content-Type": "application/json" }); res.end(JSON.stringify(obj)); };
 const readBody = (req) => new Promise((ok, fail) => {
   let b = ""; req.on("data", (c) => { b += c; if (b.length > 200_000) req.destroy(); });
@@ -132,6 +134,7 @@ http.createServer(async (req, res) => {
     req.on("close", () => { clients.delete(res); clearInterval(ping); });
     return;
   }
+  if (await acct.handleAccounts(req, res, p, { json, readBody, clientIp })) return;
   if (p === "/api/snapshot") return json(res, 200, snapshot());
   // Small public summary for the website's homepage: the same stated risk rule as the terminal's chokepoint cards
   if (p === "/api/summary") {

@@ -1,0 +1,39 @@
+/* Copyright (c) 2026 Mohammadamin Zare, University College London. All rights reserved. See LICENSE. */
+/* Account page: one plain card of forms under a short liquid header */
+.page-hero.dark.slim { padding-bottom: 70px; }
+.acct .wrap { display: flex; justify-content: center; }
+.acct-card { width: min(520px, 100%); background: var(--card-solid); border: 1px solid var(--line); border-radius: 22px; padding: 34px; box-shadow: var(--shadow); }
+.acct-card form, .acct-card .acct-sec { display: grid; gap: 14px; }
+.acct-card .acct-sec + .acct-sec { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--line); }
+.acct-card h3 { margin: 0; font: 600 17px var(--ui); letter-spacing: -.01em; }
+.acct-card p { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
+.acct-wait { color: var(--muted); }
+
+.fld { display: grid; gap: 6px; }
+.fld span { font: 600 13.5px var(--ui); color: var(--ink); }
+.fld input { height: 46px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 12px; background: #fff; font: 400 15.5px var(--ui); color: var(--ink); }
+.fld input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(14, 159, 110, .15); }
+.fld input.code { font: 600 22px var(--mono); letter-spacing: 6px; text-align: center; }
+.chk { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink-2); line-height: 1.45; cursor: pointer; }
+.chk input { width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--deep); flex-shrink: 0; }
+.chk small { color: var(--muted); font-size: 12.5px; }
+.hint { font-size: 13px !important; color: var(--muted) !important; }
+.hint a { color: var(--green-ink); }
+
+.acct-card .btn { justify-content: center; }
+.acct-card form > .btn:not(.btn-sm) { width: 100%; }
+.btn-ghost { background: #fff; color: var(--ink); border-color: var(--line-2); justify-self: start; }
+.btn-ghost:hover { border-color: var(--ink-2); }
+.btn-danger { background: #fff; color: #b42318; border-color: rgba(180, 35, 24, .35); justify-self: start; }
+.btn-danger:hover { background: #fdecec; }
+.acct-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.acct-sec > .btn-primary.btn-sm { justify-self: start; }
+
+.acct-err { color: #b42318 !important; font-size: 14px !important; }
+.acct-ok { color: var(--green-ink) !important; font-size: 14px !important; font-weight: 600; }
+.acct-links { text-align: center; font-size: 13.5px; }
+.acct-alt { margin-top: 22px !important; padding-top: 20px; border-top: 1px solid var(--line); text-align: center; }
+.link { all: unset; cursor: pointer; font-size: inherit; font-weight: 600; color: var(--green-ink); }
+.link:hover { text-decoration: underline; }
+.link:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 720px) { .acct-card { padding: 24px 20px; } }
