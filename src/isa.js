@@ -146,7 +146,7 @@ function input() {
 const runs = { day: "", count: 0, max: 30 };
 export async function runEvents(reason = "scheduled") {
   if (!analyst.enabled || isa.running) return;
-  if (worldNews.length < 10) return log("isa", "world news not loaded yet; skipping event scan");
+  if (worldNews.length < 10) { log("isa", "world news not loaded yet; skipping event scan"); return "not-ready"; }
   const day = new Date().toISOString().slice(0, 10);
   if (runs.day !== day) Object.assign(runs, { day, count: 0 });
   if (runs.count >= runs.max) return log("isa", `daily event-scan limit (${runs.max}) reached`);
@@ -181,7 +181,9 @@ export function startIsa(env) {
   const minutes = Math.max(15, Number(env.ISA_EVENTS_INTERVAL_MIN) || 60);
   // First scan once the feeds have filled, unless a recent scan survived the restart
   const age = isa.generated ? Date.now() - Date.parse(isa.generated) : Infinity;
-  setTimeout(() => runEvents("startup"), age < minutes * 60_000 ? (minutes * 60_000 - age) : 60_000);
+  // the world-news feed can take a few minutes to fill after a restart: keep retrying every minute until it has
+  const startup = async (tries = 0) => { if ((await runEvents("startup")) === "not-ready" && tries < 20) setTimeout(() => startup(tries + 1), 60_000); };
+  setTimeout(startup, age < minutes * 60_000 ? (minutes * 60_000 - age) : 60_000);
   setInterval(() => runEvents("scheduled"), minutes * 60_000);
   // A critical chokepoint alert can change the picture: rescan, at most every 30 minutes
   let last = 0;

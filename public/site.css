@@ -294,3 +294,10 @@ canvas.liquid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; 
 }
 
 .dark-hero .nav:not(.scrolled):not(.open) .wordmark { color: #fff; }
+
+/* ---- home intro: the first screen is only the liquid and the wordmark; the rest rises in on scroll ---- */
+.hero.dark.intro { padding-top: calc(100vh + 24px); padding-top: calc(100svh + 24px); }
+.hero.intro canvas.liquid { height: calc(100% - 330px); }
+.nav-links, .nav-cta { transition: opacity .45s ease; }
+.nav.at-intro:not(.open) .nav-links, .nav.at-intro:not(.open) .nav-cta { opacity: 0; pointer-events: none; }
+@media (max-width: 720px) { .hero.dark.intro { padding-top: calc(100svh + 16px); } .hero.intro canvas.liquid { height: calc(100% - 170px); } }

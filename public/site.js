@@ -6,7 +6,11 @@
 
   // Nav: glass background once the page scrolls; burger menu on phones
   const nav = $("#nav");
-  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 10);
+  const intro = document.querySelector(".hero.intro");
+  const onScroll = () => {
+    nav.classList.toggle("scrolled", scrollY > (intro ? innerHeight * 0.9 : 10));
+    if (intro) nav.classList.toggle("at-intro", scrollY < innerHeight * 0.35);
+  };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   const burger = $(".nav-burger");
   burger?.addEventListener("click", () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", String(o)); });
