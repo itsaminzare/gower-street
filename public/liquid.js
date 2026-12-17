@@ -17,11 +17,11 @@ void main(){
   vec2 m = gl_FragCoord.xy / u, disp = vec2(0.0); float foam = 0.0; // trail: x, y, age (s), strength
   for (int i = 0; i < 32; i++) {
     vec4 k = trail[i]; if (k.w <= 0.0) continue;
-    vec2 dv = m - k.xy; float d = length(dv) + 1e-4, a = k.z, fade = k.w * exp(-a * 2.6);
-    float wd = 0.028 + a * 0.02, push = exp(-d * d / (wd * wd));
-    float rr = 0.01 + a * 0.07, rw = 0.01 + a * 0.008, ring = exp(-(d - rr) * (d - rr) / (rw * rw));
-    disp += dv * push * (0.45 / (1.0 + a * 4.0)) * fade + dv / (d + 0.02) * ring * 0.004 * fade;
-    foam += ring * 0.06 * fade;
+    vec2 dv = m - k.xy; float d = length(dv) + 1e-4, a = k.z, fade = k.w * exp(-a * 2.0);
+    float wd = 0.04 + a * 0.025, push = exp(-d * d / (wd * wd));
+    float rr = 0.015 + a * 0.08, rw = 0.012 + a * 0.01, ring = exp(-(d - rr) * (d - rr) / (rw * rw));
+    disp += dv * push * (1.0 / (1.0 + a * 3.0)) * fade + dv / (d + 0.02) * ring * 0.012 * fade;
+    foam += ring * 0.18 * fade;
   }
   vec2 p = (m + disp) * 0.85 + seed;
   float s = t * 0.045;
