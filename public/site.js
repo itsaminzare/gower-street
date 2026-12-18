@@ -31,14 +31,20 @@
     const u = $("#tour-url"); if (u) u.textContent = "gowerstreet.co.uk" + (b.dataset.img.includes("isa") ? "/isa" : "/app");
   }));
 
-  // Account link in the menu, only once accounts are switched on: every header link is one plain style
+  // Account, only once accounts are switched on. Desktop: a plain "Sign in" (or "Hi, name") link on the right,
+  // just before the main button, as most sites do. Phones: the same link at the end of the burger menu.
   fetch("/api/auth/config", { credentials: "same-origin" }).then((r) => r.json()).then((c) => {
-    const links = $(".nav-links"); if (!c.enabled || !links) return;
-    const a = document.createElement("a");
-    a.href = "/account"; a.textContent = c.signedIn ? (c.firstName ? `Hi, ${c.firstName}` : "Account") : "Sign in";
-    if (location.pathname === "/account") a.classList.add("on");
-    a.addEventListener("click", () => nav.classList.remove("open"));
-    links.append(a);
+    const links = $(".nav-links"), cta = $(".nav-cta"); if (!c.enabled || !links || !cta) return;
+    const label = c.signedIn ? (c.firstName ? `Hi, ${c.firstName}` : "Account") : "Sign in";
+    const make = (cls) => {
+      const a = document.createElement("a");
+      a.href = "/account"; a.className = cls; a.textContent = label;
+      if (location.pathname === "/account") a.classList.add("on");
+      a.addEventListener("click", () => nav.classList.remove("open"));
+      return a;
+    };
+    cta.prepend(make("nav-signin"));
+    links.append(make("m-only"));
   }).catch(() => {});
 
   // Live: this week's world events from the ISA scan (homepage only)

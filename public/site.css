@@ -31,8 +31,12 @@ footer.site .wordmark { font-size: 24px; }
 .nav-links a { text-decoration: none; font: 500 14.5px var(--ui); color: var(--ink-2); padding: 8px 14px; border-radius: 999px; transition: background .15s, color .15s; }
 .nav-links a:hover, .nav-links a.on { background: rgba(255, 255, 255, .75); color: var(--ink); }
 .nav-cta { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-/* one set of header links, all in the same plain style: no separate buttons on the right */
-.nav-cta .btn { display: none; }
+/* right side, as most sites do it: a plain "Sign in" link, then the one main button */
+.nav-signin { text-decoration: none; font: 500 14.5px var(--ui); color: var(--ink-2); padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+  max-width: 200px; overflow: hidden; text-overflow: ellipsis; transition: background .15s, color .15s; }
+.nav-signin:hover, .nav-signin.on { background: rgba(255, 255, 255, .75); color: var(--ink); }
+@media (min-width: 721px) { .nav-links a.m-only { display: none; } }
+@media (max-width: 720px) { .nav-signin { display: none; } }
 /* the account page's heading keeps one height whichever view loads, so it doesn't jump */
 #acct-lede { min-height: 3.2em; }
 .nav-burger { display: none; }
@@ -227,7 +231,7 @@ footer.site .legal { margin-top: 56px; padding-top: 22px; border-top: 1px solid 
   .nav-links a { padding: 12px 16px; font-size: 16px; }
   .nav-burger { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .8); cursor: pointer; }
   .nav-burger svg { width: 20px; height: 20px; stroke: var(--ink); stroke-width: 2; fill: none; stroke-linecap: round; }
-  .nav .btn-sm { display: none; }
+  .nav .btn-sm { height: 38px; padding: 0 14px; font-size: 13.5px; } /* the main button stays visible on phones */
   .nav .wrap { gap: 12px; }
   .wordmark { font-size: 20px; }
   .hero { padding: 120px 0 20px; }
@@ -288,6 +292,8 @@ canvas.liquid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; 
 
 /* nav sitting on a dark hero */
 .dark-hero .nav:not(.scrolled):not(.open) .nav-links a { color: rgba(236, 253, 245, .85); }
+.dark-hero .nav:not(.scrolled):not(.open) .nav-signin { color: rgba(236, 253, 245, .85); }
+.dark-hero .nav:not(.scrolled):not(.open) .nav-signin:hover { background: rgba(255, 255, 255, .12); color: #fff; }
 .dark-hero .nav:not(.scrolled):not(.open) .nav-links a:hover, .dark-hero .nav:not(.scrolled):not(.open) .nav-links a.on { background: rgba(255, 255, 255, .12); color: #fff; }
 .dark-hero .nav:not(.scrolled):not(.open) .btn-primary { background: #fff; color: var(--deep); }
 .dark-hero .nav:not(.scrolled):not(.open) .nav-burger { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .25); }
