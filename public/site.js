@@ -31,24 +31,14 @@
     const u = $("#tour-url"); if (u) u.textContent = "gowerstreet.co.uk" + (b.dataset.img.includes("isa") ? "/isa" : "/app");
   }));
 
-  // Account link in the menu, only once accounts are switched on
+  // Account link in the menu, only once accounts are switched on: every header link is one plain style
   fetch("/api/auth/config", { credentials: "same-origin" }).then((r) => r.json()).then((c) => {
     const links = $(".nav-links"); if (!c.enabled || !links) return;
     const a = document.createElement("a");
-    a.href = "/account"; a.textContent = c.signedIn ? "Account" : "Sign in";
+    a.href = "/account"; a.textContent = c.signedIn ? (c.firstName ? `Hi, ${c.firstName}` : "Account") : "Sign in";
     if (location.pathname === "/account") a.classList.add("on");
-    if (c.signedIn) a.classList.add("m-only"); // on wider screens the "Hi, name" button is the way in
     a.addEventListener("click", () => nav.classList.remove("open"));
     links.append(a);
-    // Signed in: say so next to the main button, so the account is always one click away
-    const cta = $(".nav-cta");
-    if (c.signedIn && cta) {
-      const me = document.createElement("a");
-      me.className = "nav-me"; me.href = "/account";
-      me.textContent = c.firstName ? `Hi, ${c.firstName}` : "My account";
-      me.title = "Your account";
-      cta.prepend(me);
-    }
   }).catch(() => {});
 
   // Live: this week's world events from the ISA scan (homepage only)

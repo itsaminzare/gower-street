@@ -31,11 +31,8 @@ footer.site .wordmark { font-size: 24px; }
 .nav-links a { text-decoration: none; font: 500 14.5px var(--ui); color: var(--ink-2); padding: 8px 14px; border-radius: 999px; transition: background .15s, color .15s; }
 .nav-links a:hover, .nav-links a.on { background: rgba(255, 255, 255, .75); color: var(--ink); }
 .nav-cta { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.nav-me { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--line-2); background: rgba(255, 255, 255, .6);
-  font: 600 14px var(--ui); color: var(--ink); text-decoration: none; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
-.nav-me:hover { border-color: var(--green-ink); color: var(--green-ink); }
-@media (min-width: 721px) { .nav-links a.m-only { display: none; } }
-@media (max-width: 720px) { .nav-me { display: none; } }
+/* one set of header links, all in the same plain style: no separate buttons on the right */
+.nav-cta .btn { display: none; }
 /* the account page's heading keeps one height whichever view loads, so it doesn't jump */
 #acct-lede { min-height: 3.2em; }
 .nav-burger { display: none; }
