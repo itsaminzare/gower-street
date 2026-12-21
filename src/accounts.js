@@ -248,10 +248,20 @@ export async function startAccounts(env) {
   else return Object.assign(accounts, { reason: "DATABASE_URL not set" });
   sendEmail = emailSender(env);
   if (!sendEmail) return Object.assign(accounts, { reason: "no email sender: set BREVO_API_KEY or RESEND_API_KEY, and EMAIL_FROM" });
-  try { await store.init(); }
-  catch (e) { log("accounts", "database error:", e.message); return Object.assign(accounts, { reason: "database unreachable" }); }
-  Object.assign(accounts, { enabled: true, reason: null, email: sendEmail.provider });
-  log("accounts", `accounts on: ${env.DATABASE_URL ? "Postgres" : "local file (dev)"}, email via ${sendEmail.provider}`);
+  // The database can be asleep or briefly unreachable when the server starts (Neon wakes on demand):
+  // keep retrying in the background instead of leaving accounts off until the next restart.
+  const on = () => { Object.assign(accounts, { enabled: true, reason: null, email: sendEmail.provider });
+    log("accounts", `accounts on: ${env.DATABASE_URL ? "Postgres" : "local file (dev)"}, email via ${sendEmail.provider}`); };
+  const tryInit = async (attempt) => {
+    try { await store.init(); on(); }
+    catch (e) {
+      const why = e.message || e.code || (e.errors || []).map((x) => x.code || x.message).join(", ") || String(e);
+      log("accounts", `database error (attempt ${attempt}): ${why}; retrying in ${Math.min(300, 15 * attempt)}s`);
+      Object.assign(accounts, { reason: "database unreachable" });
+      setTimeout(() => tryInit(attempt + 1), Math.min(300, 15 * attempt) * 1000).unref?.();
+    }
+  };
+  await tryInit(1);
 }
 
 // ---------------------------------------------------------------- routes
