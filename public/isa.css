@@ -79,3 +79,8 @@
 .ev .src a { color: var(--green-ink); text-decoration: underline; text-decoration-color: rgba(14, 159, 110, .35); text-underline-offset: 3px; }
 .ev .src a:hover { text-decoration-color: currentColor; }
 .ev .src span { color: var(--muted); font-size: 12.5px; margin-left: 4px; white-space: nowrap; }
+
+/* Plain style: the three notes are columns under a rule, not floating cards */
+.how3 { gap: 36px; }
+.how3 > div { background: none; border: 0; border-top: 1px solid var(--ink); border-radius: 0; padding: 16px 0 0; box-shadow: none; }
+.how3 .num-s { display: none; } .how3 h3 { margin-top: 0; }
