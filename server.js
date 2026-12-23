@@ -251,7 +251,8 @@ http.createServer(async (req, res) => {
   if (!file.startsWith(path.join(here, "public"))) { res.writeHead(403); return res.end(); }
   fs.readFile(file, (err, buf) => {
     if (err) { res.writeHead(404); return res.end("not found"); }
-    res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream" });
+    const ext = path.extname(file);
+    res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream", ...([".png", ".webp", ".jpg", ".svg", ".ico"].includes(ext) ? { "Cache-Control": "public, max-age=86400" } : {}) });
     res.end(buf);
   });
 }).listen(PORT, HOST, () => log("server", `Gower Street Terminal on http://${HOST === "127.0.0.1" ? "localhost" : HOST}:${PORT}${DEMO ? "  (DEMO AIS)" : ""}` +

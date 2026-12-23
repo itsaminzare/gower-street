@@ -1,4 +1,6 @@
 // Copyright (c) 2026 Mohammadamin Zare, University College London. All rights reserved. See LICENSE.
+const getEvents = () => fetch("/api/isa/events", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+if (document.getElementById("live-strip")) { window.gsEvents = getEvents(); window.gsEvents.catch(() => {}); }
 // Website behaviour: nav state, reveal-on-scroll, the product tour, and this week's events from /api/isa/events.
 (() => {
   const $ = (s) => document.querySelector(s);
@@ -51,9 +53,11 @@
   const strip = $("#live-strip");
   if (!strip) return;
   const STATUS = { escalating: "Escalating", developing: "Developing", easing: "Easing", steady: "Steady" };
+  let first = window.gsEvents; // shared with the event cards below, so the page asks for it once
   async function load() {
     let d;
-    try { const r = await fetch("/api/isa/events", { cache: "no-store" }); if (!r.ok) throw 0; d = await r.json(); } catch { d = null; }
+    const req = first || getEvents(); first = null;
+    try { d = await req; } catch { d = null; }
     const ev = (d && d.events) || [];
     if (!ev.length) { strip.innerHTML = `<a class="chip" href="/isa#events">This week's world events are being read. See them on My ISA →</a>`; return; }
     $("#hero-eyebrow").textContent = `${d.generated ? `Updated ${new Date(d.generated).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · ` : ""}${ev.length} world event${ev.length === 1 ? "" : "s"} priced for UK investors`;
@@ -72,7 +76,7 @@
   const STATUS = { escalating: "Escalating", developing: "Developing", easing: "Easing", steady: "Steady" };
   const CAT = { conflict: "Conflict", shipping: "Shipping", trade: "Trade", sanctions: "Sanctions", central_bank: "Interest rates", politics: "Politics", energy: "Energy", other: "World" };
   const FL = { world: "World shares", oil: "Oil", gold: "Gold", gbp: "£ vs $", gilts: "Gilts" };
-  Promise.all([fetch("/api/isa/universe").then((r) => r.json()), fetch("/api/isa/events").then((r) => r.json())]).then(([U, EV]) => {
+  Promise.all([fetch("/api/isa/universe").then((r) => r.json()), window.gsEvents || getEvents()]).then(([U, EV]) => {
     if (!EV.events?.length || !U.sample?.length) return;
     const price = (e) => {
       const lines = U.sample.map(([sym, val]) => { const h = U.holdings.find((x) => x.sym === sym); if (!h) return null;
