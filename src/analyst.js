@@ -3,6 +3,7 @@
 // social chatter, prices) and writes a structured desk brief.
 import Anthropic from "@anthropic-ai/sdk";
 import { bus, log } from "./util.js";
+import { schedule } from "./ai-schedule.js";
 import { zoneStats, aisStatus, vessels, dailyTransits } from "./ais.js";
 import { getAlerts } from "./alerts.js";
 import { news } from "./news.js";
@@ -181,17 +182,6 @@ export function startAnalyst(env) {
   analyst.model = MODEL;
   analyst.provider = "claude";
   log("analyst", `using Anthropic Claude: ${MODEL}`);
-  const minutes = Math.max(5, Number(env.ANALYST_INTERVAL_MIN) || 15);
   if (Number(env.ANALYST_DAILY_MAX) > 0) runs.max = Number(env.ANALYST_DAILY_MAX);
-  const debounceMs = Math.max(1, Number(env.ANALYST_ALERT_DEBOUNCE_MIN) || 5) * 60_000;
-  // First brief once feeds have had time to fill
-  setTimeout(() => runAnalyst("startup"), 45_000);
-  setInterval(() => runAnalyst("scheduled"), minutes * 60_000);
-  // Critical alerts trigger an early re-assessment (debounced)
-  let last = 0, pending = null;
-  bus.on("alert", (a) => {
-    if (a.severity !== "critical" || pending) return;
-    const wait = Math.max(20_000, debounceMs - (Date.now() - last));
-    pending = setTimeout(() => { pending = null; last = Date.now(); runAnalyst(`critical alert: ${a.title}`); }, wait);
-  });
+  schedule(env, { run: runAnalyst, last: () => Date.parse(analyst.lastRun) || 0, firstCheckMs: 45_000 });
 }

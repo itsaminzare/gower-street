@@ -108,7 +108,7 @@
       ${d.running ? `<div class="muted run">Updating…</div>` : ""}
       ${run ? `<div class="regime"><b>${esc(run.regime || "")}</b>${fold(run.summary, run.noTrade)}
         <div class="muted foot">Agent run ${hhmm(run.time)} (${ago(run.time)} ago) · ${esc(run.reason)} · <a href="/api/desk/input/${esc(run.id || "")}" target="_blank" rel="noopener">exact input ↗</a></div></div>`
-        : d.enabled ? `<div class="empty"><span class="spin"></span><b>Claude has not looked at the market yet.</b><br>It runs a couple of minutes after the terminal starts, then every 2 hours and after critical alerts.</div>`
+        : d.enabled ? `<div class="empty"><span class="spin"></span><b>Claude has not looked at the market yet.</b><br>It runs a couple of minutes after the terminal starts, then once a day, or every few hours while people are using the site.</div>`
         : `<div class="empty">Trade desk is off: ${esc(d.error || "AI analyst not configured")}</div>`}
       ${d.error && d.enabled ? `<div style="color:#d92d20">Last run failed: ${esc(d.error)}</div>` : ""}
       ${by(["proposed"]).length ? `<div class="sec">Waiting for your decision</div>${by(["proposed"]).map(card).join("")}` : ""}

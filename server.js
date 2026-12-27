@@ -24,6 +24,7 @@ const nt = await import("./src/notify.js");
 const an = await import("./src/analyst.js");
 const dk = await import("./src/desk.js");
 const isa = await import("./src/isa.js");
+const { visited } = await import("./src/ai-schedule.js");
 const acct = await import("./src/accounts.js");
 
 const env = process.env;
@@ -161,6 +162,7 @@ async function handle(req, res) {
     res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", Connection: "keep-alive" });
     send(res, "snapshot", snapshot());
     clients.add(res);
+    visited();
     const ping = setInterval(() => res.write(": ping\n\n"), 20_000);
     req.on("close", () => { clients.delete(res); clearInterval(ping); const n = streams.get(who) - 1; if (n > 0) streams.set(who, n); else streams.delete(who); });
     return;
@@ -213,7 +215,7 @@ async function handle(req, res) {
   if (p === "/api/desk") return json(res, 200, dk.deskView());
   // ISA page: holdings + measured sensitivities, and Claude's current world events. Visitors' holdings stay in their browser.
   if (p === "/api/isa/universe") return json(res, 200, isa.universe());
-  if (p === "/api/isa/events") return json(res, 200, isa.eventsView());
+  if (p === "/api/isa/events") { visited(); return json(res, 200, isa.eventsView()); }
   if (p === "/api/isa/run" && req.method === "POST") {
     if (!isLocal(req)) return json(res, 403, { error: "Event scans run on a schedule; manual scans are only allowed from the computer running the server." });
     isa.runEvents("manual request");

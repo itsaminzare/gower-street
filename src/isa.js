@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bus, fetchText, parseFeed, hashId, log } from "./util.js";
 import { structuredCall, analyst } from "./analyst.js";
+import { schedule } from "./ai-schedule.js";
 import { news as chokepointNews } from "./news.js";
 import { getAlerts } from "./alerts.js";
 import { prices } from "./prices.js";
@@ -186,17 +187,5 @@ export function startIsa(env) {
   pollWorld().catch((e) => log("isa", e.message));
   setInterval(() => pollWorld().catch((e) => log("isa", e.message)), 10 * 60_000);
   if (Number(env.ISA_EVENTS_DAILY_MAX) > 0) runs.max = Number(env.ISA_EVENTS_DAILY_MAX);
-  const minutes = Math.max(15, Number(env.ISA_EVENTS_INTERVAL_MIN) || 60);
-  // First scan once the feeds have filled, unless a recent scan survived the restart
-  const age = isa.generated ? Date.now() - Date.parse(isa.generated) : Infinity;
-  // the world-news feed can take a few minutes to fill after a restart: keep retrying every minute until it has
-  const startup = async (tries = 0) => { if ((await runEvents("startup")) === "not-ready" && tries < 20) setTimeout(() => startup(tries + 1), 60_000); };
-  setTimeout(startup, age < minutes * 60_000 ? (minutes * 60_000 - age) : 60_000);
-  setInterval(() => runEvents("scheduled"), minutes * 60_000);
-  // A critical chokepoint alert can change the picture: rescan, at most every 30 minutes
-  let last = 0;
-  bus.on("alert", (a) => {
-    if (a.severity !== "critical" || Date.now() - last < 30 * 60_000) return;
-    last = Date.now(); setTimeout(() => runEvents(`critical alert: ${a.title}`), 60_000);
-  });
+  schedule(env, { run: runEvents, last: () => Date.parse(isa.generated) || 0, firstCheckMs: 60_000 });
 }

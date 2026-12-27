@@ -17,7 +17,7 @@
   <a href="https://gowerstreet.co.uk"><img src="docs/site-hero.jpg" alt="The Gower Street website" width="900"></a>
 </p>
 
-Gower Street is for UK investors with a Stocks and Shares ISA. Every hour, Claude reads credited world news (wars, tariffs, sanctions, central banks, elections, energy) and live shipping alerts, and picks the events that could move UK portfolios. For each one it judges how far world shares, oil, gold, the pound and gilts would move if things get worse. Code then turns that into pounds for each of the visitor's own holdings.
+Gower Street is for UK investors with a Stocks and Shares ISA. Every day, and every few hours while people are using the site, Claude reads credited world news (wars, tariffs, sanctions, central banks, elections, energy) and live shipping alerts, and picks the events that could move UK portfolios. For each one it judges how far world shares, oil, gold, the pound and gilts would move if things get worse. Code then turns that into pounds for each of the visitor's own holdings.
 
 - **Your ISA, in pounds.** Pick from 50 popular UK funds, trusts and shares and type roughly what each is worth. Each event card shows what it could do to your ISA, and which holdings drive it.
 - **Measured, not guessed.** Each holding's sensitivity to the five markets comes from five years of weekly prices (`scripts/isa-betas.mjs` writes `public-data/isa-betas.json`). Weak fits lean towards their sector's typical behaviour.
@@ -32,7 +32,7 @@ Built by **Mohammadamin Zare** at University College London. It started with one
 
 ## How the numbers are worked out
 
-1. **The events.** Every hour, Claude reads credited headlines from named outlets, official statements and live shipping alerts, and returns up to six events that could move UK portfolios. For each it gives a plain-English summary, its sources, whether it is verified, and a scenario: how far world shares, oil, gold, the pound and UK gilts would move if it gets worse over about two weeks, plus any sector-specific effects.
+1. **The events.** Every day, and every few hours while people are using the site, Claude reads credited headlines from named outlets, official statements and live shipping alerts, and returns up to six events that could move UK portfolios. For each it gives a plain-English summary, its sources, whether it is verified, and a scenario: how far world shares, oil, gold, the pound and UK gilts would move if it gets worse over about two weeks, plus any sector-specific effects.
 2. **Your holdings.** Each of the 50 funds, trusts and shares has measured sensitivities to those five markets, from a regression on five years of weekly prices. Holdings with a weak fit are pulled towards their sector's typical behaviour.
 3. **The pounds.** In your browser, each holding's move is its sensitivities times the scenario, plus any sector effect, times what you hold. The card shows the total and the holdings that drive it.
 
@@ -53,9 +53,9 @@ Copy `.env.example` to `.env` to add keys. Without them the site still runs, and
 
 | Key | Enables |
 |---|---|
-| `ANTHROPIC_API_KEY` | The hourly world-event scan (Anthropic Claude; `ANALYST_MODEL` picks the model) |
+| `ANTHROPIC_API_KEY` | The world-event scan (Anthropic Claude; `ANALYST_MODEL` picks the model) |
 | `AISSTREAM_API_KEY` | Live shipping alerts fed into the scan (free at aisstream.io) |
-| `ISA_EVENTS_INTERVAL_MIN`, `ISA_EVENTS_DAILY_MAX` | How often the scan runs (default every 60 minutes, at most 30 a day) |
+| `AI_IDLE_HOURS`, `AI_BUSY_HOURS`, `ISA_EVENTS_DAILY_MAX` | How often the AI runs: every 24 hours with nobody on the site, every 3 hours while someone is; at most 30 scans a day |
 
 To refresh the holdings' sensitivities from the latest prices, run `node scripts/isa-betas.mjs`; it writes `public-data/isa-betas.json`.
 

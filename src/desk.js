@@ -8,6 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bus, log, MODE, DEMO, hashId } from "./util.js";
 import { load, save } from "./store.js";
+import { schedule } from "./ai-schedule.js";
 import { prices } from "./prices.js";
 import { analyst, snapshot, structuredCall } from "./analyst.js";
 import { INSTRUMENTS, DEFAULT_LIMITS, baseRate, priceIdea, result, riskChecks, systemPrompt, SCHEMA, r2 } from "./desk-core.js";
@@ -265,14 +266,5 @@ export function startDesk(env) {
   if (!analyst.enabled) { desk.error = analyst.error || "Set ANTHROPIC_API_KEY to enable the trade desk"; return; }
   desk.enabled = true;
   if (Number(env.DESK_DAILY_MAX) > 0) runs.max = Number(env.DESK_DAILY_MAX);
-  const minutes = Math.max(15, Number(env.DESK_INTERVAL_MIN) || 120);
-  const last = desk.runs[0] ? Date.parse(desk.runs[0].time) : 0;
-  if (Date.now() - last > minutes * 60_000) setTimeout(() => runDesk("startup"), 120_000);
-  setInterval(() => runDesk("scheduled"), minutes * 60_000);
-  let lastAlertRun = 0;
-  bus.on("alert", (a) => {
-    if (a.severity !== "critical" || Date.now() - lastAlertRun < 30 * 60_000) return;
-    lastAlertRun = Date.now();
-    setTimeout(() => runDesk(`critical alert: ${a.title}`), 60_000);
-  });
+  schedule(env, { run: runDesk, last: () => (desk.runs[0] ? Date.parse(desk.runs[0].time) : 0), firstCheckMs: 120_000 });
 }

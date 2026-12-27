@@ -39,12 +39,12 @@ services:
       # Cheap AI + cost controls for a public site (change any time in the Render dashboard)
       - key: ANALYST_MODEL
         value: claude-haiku-5-5
-      - key: ANALYST_INTERVAL_MIN
-        value: "60"
+      - key: AI_IDLE_HOURS
+        value: "24"
+      - key: AI_BUSY_HOURS
+        value: "3"
       - key: ANALYST_DAILY_MAX
         value: "30"
-      - key: ANALYST_ALERT_DEBOUNCE_MIN
-        value: "20"
       - key: ASK_DAILY_LIMIT
         value: "30"
       - key: ASK_PER_VISITOR_LIMIT

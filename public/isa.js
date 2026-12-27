@@ -123,7 +123,7 @@
     if (!EV) { list.innerHTML = `<div class="ev-empty"><span class="skeleton"></span></div>`; return; }
     if (!EV.events?.length) {
       list.innerHTML = `<div class="ev-empty">${!EV.enabled ? "World-event scanning is switched off on this server (no AI key)."
-        : EV.error ? "The world-event scan is temporarily unavailable. It retries every hour." : "The first scan of world events is running. Check back in a few minutes."}</div>`;
+        : EV.error ? "The world-event scan is temporarily unavailable. Check back later." : "The first scan of world events is running. Check back in a few minutes."}</div>`;
       return;
     }
     const priced = EV.events.map((e) => ({ e, r: priceIt(e.scenario, e.sector_effects) }));
@@ -155,7 +155,7 @@
   async function getEvents() {
     try { EV = await (await fetch("/api/isa/events", { cache: "no-store" })).json(); } catch { EV = { events: [], enabled: true }; }
     const n = EV.events?.length || 0;
-    $("#isa-eyebrow").textContent = n ? `${EV.generated ? `Updated ${new Date(EV.generated).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · ` : ""}${n} world event${n > 1 ? "s" : ""} that could move UK portfolios` : "World events, priced every hour";
+    $("#isa-eyebrow").textContent = n ? `${EV.generated ? `Updated ${new Date(EV.generated).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · ` : ""}${n} world event${n > 1 ? "s" : ""} that could move UK portfolios` : "World events, priced every day";
     $("#ev-updated").textContent = EV.generated ? `Updated ${new Date(EV.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · scenarios are "if it gets worse over about two weeks", not forecasts${EV.model ? ` · ${EV.model}` : ""}` : "";
     renderEvents();
   }
