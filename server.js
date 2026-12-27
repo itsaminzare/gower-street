@@ -82,11 +82,12 @@ setInterval(() => broadcast("status", status()), 10_000);
 
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json", ".pdf": "application/pdf", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".ico": "image/x-icon" };
 // Website pages and the app, served from public/
-const PAGES = { "/": "index.html", "/isa": "isa.html", "/app": "app.html", "/research": "research.html", "/about": "about.html", "/account": "account.html", "/privacy": "privacy.html" };
+const PAGES = { "/": "index.html", "/isa": "isa.html", "/app": "app.html", "/research": "research.html", "/about": "about.html", "/account": "account.html", "/privacy": "privacy.html", "/terms": "terms.html" };
 const json = (res, code, obj) => { res.writeHead(code, { "Content-Type": "application/json" }); res.end(JSON.stringify(obj)); };
 const readBody = (req) => new Promise((ok, fail) => {
-  let b = ""; req.on("data", (c) => { b += c; if (b.length > 200_000) req.destroy(); });
-  req.on("end", () => { try { ok(JSON.parse(b || "{}")); } catch (e) { fail(e); } });
+  let b = ""; req.on("data", (c) => { b += c; if (b.length > 200_000) { fail(new Error("too large")); req.destroy(); } });
+  req.on("end", () => { try { const v = JSON.parse(b || "{}"); if (!v || typeof v !== "object" || Array.isArray(v)) throw new Error("not an object"); ok(v); } catch (e) { fail(e); } });
+  req.on("error", fail);
 });
 
 // ---- Keep-awake for free hosting plans that sleep after idle time (e.g. Render free: 15 min).
@@ -110,9 +111,10 @@ function resetQuotaIfNewDay() {
   const day = new Date().toISOString().slice(0, 10);
   if (quota.day !== day) Object.assign(quota, { day, used: 0, perIp: new Map(), decisions: new Map() });
 }
-// Behind a hosting proxy the visitor's address is the first X-Forwarded-For entry
-const clientIp = (req) => String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.socket.remoteAddress || "?";
-const isLocal = (req) => !req.headers["x-forwarded-for"] && ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress);
+// The visitor's address, used only for limits. On Render, Cloudflare sets CF-Connecting-IP and refuses requests that
+// try to supply their own; the first X-Forwarded-For entry can be made up by the visitor, so it is only a fallback.
+const clientIp = (req) => (env.RENDER && String(req.headers["cf-connecting-ip"] || "").trim()) || String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.socket.remoteAddress || "?";
+const isLocal = (req) => !env.RENDER && !req.headers["x-forwarded-for"] && ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress);
 function askStatus(ip) {
   resetQuotaIfNewDay();
   const fin = (n) => (Number.isFinite(n) ? n : null);
@@ -120,18 +122,47 @@ function askStatus(ip) {
     usedByYou: ip ? quota.perIp.get(ip) || 0 : null };
 }
 
-http.createServer(async (req, res) => {
-  const url = new URL(req.url, "http://x");
-  const p = url.pathname;
+// ---- Browser protections sent with every response
+// Scripts only from this site (plus the terminal's pinned map and chart libraries), no framing by other sites.
+const csp = (scripts, extra) => ["default-src 'self'", `script-src 'self'${scripts}`, "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com",
+  "font-src 'self' https://fonts.gstatic.com", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'", ...extra].join("; ");
+const CSP = csp("", ["img-src 'self' data:", "connect-src 'self'"]);
+const CSP_APP = csp(" https://unpkg.com", ["img-src 'self' data: blob: https:", "connect-src 'self' https://tiles.openfreemap.org https://server.arcgisonline.com", "worker-src 'self' blob:", "frame-src https://www.vesselfinder.com"]);
+function protect(req, res, p) {
   res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+  res.setHeader("Content-Security-Policy", p === "/app" || p === "/app.html" ? CSP_APP : CSP);
+  if (env.RENDER || req.headers["x-forwarded-proto"] === "https") res.setHeader("Strict-Transport-Security", "max-age=31536000");
+}
+
+// One bad request must never stop the server for everyone else
+const server = http.createServer((req, res) => {
+  handle(req, res).catch((e) => {
+    log("server", "request failed:", e.message);
+    if (!res.headersSent) json(res, 500, { error: "Something went wrong. Please try again." }); else res.end();
+  });
+});
+const streams = new Map(); // live connections per visitor
+const MAX_STREAMS = 400, MAX_STREAMS_EACH = 10;
+
+async function handle(req, res) {
+  let url;
+  try { url = new URL(req.url, "http://x"); } catch { return json(res, 400, { error: "bad address" }); }
+  const p = url.pathname;
+  protect(req, res, p);
   if (p === "/api/health") return json(res, 200, { ok: true, ais: ais.aisStatus.mode, uptime: Math.round(process.uptime()) });
   if (p === "/api/ask/limits") return json(res, 200, askStatus(clientIp(req)));
   if (p === "/api/stream") {
+    const who = clientIp(req), open = streams.get(who) || 0;
+    if (open >= MAX_STREAMS_EACH || clients.size >= MAX_STREAMS) return json(res, 429, { error: "Too many live connections. Close another tab and try again." });
+    streams.set(who, open + 1);
     res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", Connection: "keep-alive" });
     send(res, "snapshot", snapshot());
     clients.add(res);
     const ping = setInterval(() => res.write(": ping\n\n"), 20_000);
-    req.on("close", () => { clients.delete(res); clearInterval(ping); });
+    req.on("close", () => { clients.delete(res); clearInterval(ping); const n = streams.get(who) - 1; if (n > 0) streams.set(who, n); else streams.delete(who); });
     return;
   }
   if (await acct.handleAccounts(req, res, p, { json, readBody, clientIp })) return;
@@ -208,6 +239,8 @@ http.createServer(async (req, res) => {
     if (used >= 120) return json(res, 429, { error: "Too many desk actions from you today." });
     quota.decisions.set(ip, used + 1);
     const actor = isLocal(req) ? "human (owner)" : `human (visitor ${hashId(ip).slice(0, 5)})`;
+    // The kill switch affects everyone who is looking, so only the computer running the server can use it
+    if (p === "/api/desk/halt" && !isLocal(req)) return json(res, 403, { error: "Only the owner can halt or resume the desk." });
     if (p === "/api/desk/halt") { dk.setHalt(!!body.halt, !!body.flatten, actor); return json(res, 200, { ok: true, halted: dk.desk.halted }); }
     const r = dk.decide(String(body.id || ""), String(body.action || ""), actor);
     return json(res, r.error ? 409 : 200, r);
@@ -247,13 +280,15 @@ http.createServer(async (req, res) => {
     await nt.notifyStatus.test();
     return json(res, 200, { sent: true, error: nt.notifyStatus.lastError });
   }
+  if (p === "/about" || p === "/about.html") { res.writeHead(302, { Location: "/#about" }); return res.end(); }
   const file = path.normalize(path.join(here, "public", PAGES[p] || p));
-  if (!file.startsWith(path.join(here, "public"))) { res.writeHead(403); return res.end(); }
+  if (!file.startsWith(path.join(here, "public") + path.sep)) { res.writeHead(403); return res.end(); }
   fs.readFile(file, (err, buf) => {
     if (err) { res.writeHead(404); return res.end("not found"); }
     const ext = path.extname(file);
     res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream", ...([".png", ".webp", ".jpg", ".svg", ".ico"].includes(ext) ? { "Cache-Control": "public, max-age=86400" } : {}) });
     res.end(buf);
   });
-}).listen(PORT, HOST, () => log("server", `Gower Street Terminal on http://${HOST === "127.0.0.1" ? "localhost" : HOST}:${PORT}${DEMO ? "  (DEMO AIS)" : ""}` +
+}
+server.listen(PORT, HOST, () => log("server", `Gower Street Terminal on http://${HOST === "127.0.0.1" ? "localhost" : HOST}:${PORT}${DEMO ? "  (DEMO AIS)" : ""}` +
   (Number.isFinite(LIMITS.askDaily) ? ` · chat limit ${LIMITS.askDaily}/day, ${LIMITS.askPerVisitor}/visitor` : "")));

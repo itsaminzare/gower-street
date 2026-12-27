@@ -60,7 +60,7 @@
       <label class="chk"><input id="remember" type="checkbox" checked /><span>Keep me signed in for 30 days</span></label>
       ${err()}
       <button class="btn btn-primary" type="submit">Create account</button>
-      <p class="hint">By creating an account you agree to how we handle your data in our <a href="/privacy">privacy notice</a>.</p>
+      <p class="hint">By creating an account you agree to our <a href="/terms">terms</a>. Our <a href="/privacy">privacy notice</a> explains how we handle your data.</p>
     </form>
     <p class="acct-alt">Already have an account? <button type="button" class="link" id="to-signin">Sign in</button></p>`;
     onSubmit(document.getElementById("f"), async () => {

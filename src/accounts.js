@@ -50,7 +50,7 @@ function pgStore(url) {
   const q = async (sql, args) => {
     if (!pool) {
       const { default: pg } = await import("pg");
-      pool = new pg.Pool({ connectionString: url, max: 4, ssl: /localhost|127\.0\.0\.1/.test(url) ? false : { rejectUnauthorized: false } });
+      pool = new pg.Pool({ connectionString: url, max: 4, ssl: /localhost|127\.0\.0\.1/.test(url) ? false : { rejectUnauthorized: true } });
     }
     return (await pool.query(sql, args)).rows;
   };
